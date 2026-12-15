@@ -80,6 +80,23 @@ originality and that legal questions need a qualified professional.
 **Measured by:** zero unexplained quotations; every flagged item removed, transformed, or
 justified.
 
+## S6. Professional Quote Writer & Emotional Wordsmith
+Full specification: **`agents/16-quote-writer.md`** · Craft library: **`references/quote-craft-library.md`**.
+**Why:** distilled aphorisms, epigraphs, and standalone/collected emotional quotes obey
+different compression, rhetorical-structure (A–J), and opening/closing mechanics than scene prose.
+**Trigger:** quote collections / aphorism books; original chapter epigraphs or thematic
+openers; standalone quote requests ("write me romantic/heartbreak/philosophical quotes") or
+user-supplied reference quotes.
+**Does:** applies the 7-question Emotional Connection Engineering framework, selects among
+structures A–J and 19 wordplay devices intentionally, adapts across 10 emotional registers
+and the book's `adaptive_writing_style_bible.md`, analyzes user-supplied reference quotes for
+craft without copying, and verifies attributions with Research/Fact-Checker.
+**Output:** original quotes + 10-dimension Internal Quality Review scores saved under
+`reports/quotes/` (or `chapters/` for quote-collection books), audited by Deep Reader and
+Literary Reviewer for Main Orchestrator approval.
+**Measured by:** ≥8/10 across emotional authenticity, originality, clarity, rhythm, and ending
+strength; zero clichés, synonym-swapped copies, or misattributions.
+
 ---
 
 ## Candidates considered: promoted to core, or folded into existing agents

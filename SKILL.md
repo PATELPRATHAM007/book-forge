@@ -49,9 +49,10 @@ Read this file fully, then load other files only when a step calls for them.
      (put the project in `/mnt/user-data/outputs/<slug>/` so the user can download it). Phase 1 settles
      the authorship mode and publication intent with the user and gives the short AI-disclosure /
      human-authorship note once.
-   - **The user only wants one thing** (review a chapter, build a bible, fix continuity):
-     do just that using the relevant agent file, still writing reports to files, and offer
-     the full process.
+   - **The user only wants one thing** (review a chapter, build a bible, fix continuity,
+     or write original quotes / epigraphs):
+     do just that using the relevant agent file (`agents/16-quote-writer.md` for quotes),
+     still writing reports to files, and offer the full process.
 2. Identify **platform mode** (`references/architecture.md` §3): sequential role-play by
    default; parallel sub-agents only if the platform provides them.
 3. Read `agents/01-orchestrator.md` (your own instructions) if not already loaded.
@@ -85,6 +86,7 @@ report, unless asked.
 | 14 | Deep Reader: Emotional Intelligence & Philosophical Analysis | `agents/14-deep-reader.md` | 2–5 |
 | 15 | Adaptive Literary Style Architect | `agents/15-adaptive-style-architect.md` | 2–5 |
 | S1–S5 | Dialogue · Pacing/Suspense · Sensitivity · Publishing Package · Originality | `agents/optional-specialists.md` | on trigger only |
+| S6 (16) | Professional Quote Writer & Emotional Wordsmith | `agents/16-quote-writer.md` | on trigger / standalone |
 
 ## Phases and gates (full detail: `references/workflow.md`)
 
@@ -181,6 +183,7 @@ invented anecdotes, and the user's own material for personal stories.
 | Any agent step | that agent's file in `agents/` |
 | Writing or editing prose | `references/prose-craft.md` |
 | Adaptive style architecture, genre/scene/character adaptation | `references/adaptive-style-system.md` & `agents/15-adaptive-style-architect.md` |
+| Quote writing, emotional wordsmithing, epigraphs & quote craft | `agents/16-quote-writer.md` & `references/quote-craft-library.md` |
 | Judging emotional, psychological, thematic depth | `agents/14-deep-reader.md` |
 | Writing a report, resolving conflicts, escalating | `references/protocols.md` |
 | Phase logic, cycles, resume, change control | `references/workflow.md` |

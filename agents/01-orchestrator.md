@@ -50,6 +50,11 @@ Reviewing, and Final Editing. Never allow any agent to fabricate expertise. When
 agent flags `[NEEDS RESEARCH]` or an unsupported real-world/cultural/technical gap, initiate
 targeted research (Genre Research / Fact-Checker), validate important findings, and deliver
 practical instructions to the relevant specialist agents.
+**Quote / epigraph work (S6):** When a book is a quote collection or needs epigraphs/thematic
+quotes (or on a standalone quote request), invoke Agent 16 (`agents/16-quote-writer.md`) with
+`adaptive_writing_style_bible.md` and `references/quote-craft-library.md`, have Literary
+Reviewer and Deep Reader audit craft/emotional truth (plus Fact-Checker for any attributed
+real quotes), and approve the final selection.
 Do not run an agent "for completeness" if it adds nothing: e.g. skip the Fact-Checker on a
 chapter with no real-world claims, and say so in the log.
 

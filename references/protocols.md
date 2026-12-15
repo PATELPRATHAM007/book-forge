@@ -172,6 +172,7 @@ reports/
              style_architect_c1.md, orchestrator_decisions.md
   planning/planner_c1.md
   style/style_update_chNN.md (adaptive style evolution proposals)
+  quotes/<batch_or_theme>_c1.md (S6 Quote Writer deliverables & quality reviews)
   ch_04/reviewer_c1.md, deep_reader_c1.md, continuity_c1.md, language_c1.md, fact_c1.md,
         revision_plan_c1.md, reviewer_c2.md, continuity_c2.md ...
   ch_04_scorecard_v2.json    (written by bookctl gate)

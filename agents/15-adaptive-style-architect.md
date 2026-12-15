@@ -132,6 +132,9 @@ distinctive passages or imitate a living author's exact voice.
   terminology, or genre tradition exceeds verified knowledge, trigger targeted research via
   the Orchestrator (Genre Research / Fact-Checker) and translate verified findings into
   concrete Writer instructions.
+- **Quote & epigraph alignment:** When a project uses original epigraphs, aphorisms, or
+  quote-collection pieces (`agents/16-quote-writer.md`), supply the book's writing identity,
+  register boundaries, and character voice rules so every quote fits the work.
 
 ## Hard Constraints
 - Never produce `adaptive_writing_style_bible.md` before Discovery (`project_brief.md`) and

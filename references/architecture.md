@@ -54,7 +54,7 @@ session protocol). Human judgment on taste remains the user's.
  │              │ 6 World      │ 14 Deep Rdr. │ 15 Style Arch.│
  │              │ 7 Planner    │ 11 Copy Ed.  │  (book pass)  │
  │              │ 15 Style Arch│ 12 Fact-Chk  │               │
- │              │              │ (+S1,S2,S3)  │               │
+ │              │              │ (+S1,S2,S3,S6)│              │
  └──────────────┴──────────────┴──────────────┴───────────────┘
         ▲ read / write ▼   persistent memory: 15 core files + adaptive style bible + state.json + reports/ + chapters/
 ```
