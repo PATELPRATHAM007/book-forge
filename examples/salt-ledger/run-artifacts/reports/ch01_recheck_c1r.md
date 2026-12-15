@@ -1,0 +1,3 @@
+Reviewer re-check (targeted): the added sentence is a fair, quiet plant: "their mother's jaw… nothing of their father's" reads as characterisation on first pass and as a clue on second; it does not slow the paragraph. PASS. No other text changed (diff: one sentence).
+Continuity re-check: ledger F001 still true; adds F018 (Ilan resembles Odile, not Tobias). Downstream re-verification of approved ch2 and ch3 (reopen rule): no sentence in either chapter conflicts with Ilan being Odile's son by an earlier man; ch3 "Both. Herself and Ilan." is now stronger. No edits needed. Recorded.
+Language: no issues.

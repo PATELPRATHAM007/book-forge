@@ -1,0 +1,16 @@
+# Metadata Sheet (needed for any store, distributor or submission)
+- Title / subtitle / series name and number:
+- Author name(s) as printed; pen name? (legal/real-name requirements differ by platform)
+- Language; spelling variant; publication date; edition
+- One-line pitch (<= 25 words) | Short description (blurb, 100-150 words, hook + stakes, no spoilers) | Long description
+- Categories/subjects (e.g. BISAC codes: choose 2-3 that match the genre and audience; check the store's current list)
+- Keywords/search phrases (7-10 reader-language phrases, not just genre labels)
+- Audience / age range; content notes (violence, language, themes) if applicable
+- ISBN per format (paperback, hardback, ebook, audio each need their own; free or purchased depending on country and route; do not reuse)
+- Page count, trim size (print), interior and cover specifications (from the chosen printer/distributor)
+- Price points by market; territories/rights; distribution channels
+- **AI-use disclosure answers** (see references/ai-authorship-and-rights.md): text / images / translation
+- Copyright line and year; rights holder; permissions log complete?  [ ] yes
+- Accessibility basics: real text not images of text, proper heading structure, alt text for images, reflowable ebook; check the retailer's current requirements
+- Front matter: title page, copyright page, dedication, epigraph (permission!), contents
+- Back matter: acknowledgements, about the author, also-by/series list, author's note, bibliography/notes (non-fiction), index (non-fiction, if needed)

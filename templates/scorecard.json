@@ -1,0 +1,68 @@
+{
+  "chapter": 1,
+  "cycle": 1,
+  "draft_sha256": "<copy from state.json chapters.N.draft_hash; optional but recommended>",
+  "reviews_completed": [
+    "literary_reviewer",
+    "continuity",
+    "language_editor",
+    "deep_reader",
+    "fact_checker"
+  ],
+  "recheck_after_revision": false,
+  "dimensions": {
+    "story_coherence": {
+      "score": 0,
+      "rationale": "At least 12 words of actual editorial reasoning, citing specific scenes."
+    },
+    "continuity": {
+      "score": 0,
+      "rationale": ""
+    },
+    "character_consistency": {
+      "score": 0,
+      "rationale": ""
+    },
+    "narrative_engagement": {
+      "score": 0,
+      "rationale": ""
+    },
+    "emotional_impact": {
+      "score": 0,
+      "rationale": ""
+    },
+    "pacing": {
+      "score": 0,
+      "rationale": ""
+    },
+    "dialogue": {
+      "score": 0,
+      "rationale": "Or set \"na\": true (non-fiction without dialogue) with a justification."
+    },
+    "language_quality": {
+      "score": 0,
+      "rationale": ""
+    },
+    "genre_alignment": {
+      "score": 0,
+      "rationale": ""
+    },
+    "factual_accuracy": {
+      "score": 0,
+      "rationale": "Fiction with no real-world claims may use \"na\": true. Non-fiction may not."
+    },
+    "depth_and_resonance": {
+      "score": 0,
+      "rationale": "From the Deep Reader: is the chapter emotionally true, psychologically real and meaningful FOR WHAT IT IS TRYING TO BE? Never demand philosophy from a scene that doesn't need it. Cannot be N/A."
+    }
+  },
+  "critical_failures": [
+    {
+      "type": "continuity_break",
+      "where": "para 14, scene 2",
+      "detail": "...",
+      "resolved": false
+    }
+  ],
+  "orchestrator_notes": "At least 20 words: your own judgment, how you weighed conflicting agent reports, and what the revision plan or approval rests on."
+}

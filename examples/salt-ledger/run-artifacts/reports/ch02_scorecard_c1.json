@@ -1,0 +1,65 @@
+{
+  "chapter": 2,
+  "cycle": 1,
+  "reviews_completed": [
+    "literary_reviewer",
+    "continuity",
+    "language_editor"
+  ],
+  "recheck_after_revision": false,
+  "dimensions": {
+    "story_coherence": {
+      "score": 6,
+      "rationale": "The chapter's turn depends on a key that, per chapter one, Mara no longer holds, so cause and effect break at the central action."
+    },
+    "continuity": {
+      "score": 4,
+      "rationale": "Two verified contradictions: the key (ledger F003) and the phone call from the kitchen against Hard Rule 2 of the world file."
+    },
+    "character_consistency": {
+      "score": 6,
+      "rationale": "Ilan swears and sounds like a generic sibling, contradicting a locked profile; Mara's behaviour is fine but lacks the realisation beat."
+    },
+    "narrative_engagement": {
+      "score": 8,
+      "rationale": "The bell and chalk circle are vivid and the call keeps momentum; the chapter is short and moves quickly to its closing line."
+    },
+    "emotional_impact": {
+      "score": 6,
+      "rationale": "Dread and a guilty thrill land, but the guilt of breaking the seal is never felt because Mara never reflects on what she did."
+    },
+    "pacing": {
+      "score": 8,
+      "rationale": "Brisk and well shaped with a clear arc from the door, to the discovery, to the call, to the closing line."
+    },
+    "dialogue": {
+      "score": 6,
+      "rationale": "Ilan's lines are off-profile and generic; Mara's clipped replies work well as contrast but the exchange loses its formal counterpoint."
+    },
+    "language_quality": {
+      "score": 8,
+      "rationale": "Clean mechanics and a controlled voice; one repeated phrase noted for variation by the language editor."
+    },
+    "genre_alignment": {
+      "score": 8,
+      "rationale": "The sealed room opening onto a chalk-circled bell is a strong genre beat that deepens the central mystery effectively."
+    },
+    "factual_accuracy": {
+      "na": true,
+      "rationale": "Fiction chapter with no checkable real-world claims; scanned and found none."
+    }
+  },
+  "critical_failures": [
+    {
+      "type": "continuity_break",
+      "where": "para 3: Mara uses a key she gave Ilan in ch1 (F003)",
+      "resolved": false
+    },
+    {
+      "type": "world_rule_violation",
+      "where": "para 5: mobile call from kitchen (Hard Rule 2)",
+      "resolved": false
+    }
+  ],
+  "orchestrator_notes": "I read the draft and confirmed both continuity breaks in the text myself; CONT-02-1 and REV-02-1 are one root cause, because using the key also destroys the chapter's intended character turn. Blocked on critical failures regardless of the otherwise good scores."
+}

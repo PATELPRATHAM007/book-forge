@@ -1,0 +1,54 @@
+{
+  "chapter": 2,
+  "cycle": 2,
+  "reviews_completed": [
+    "literary_reviewer",
+    "continuity",
+    "language_editor"
+  ],
+  "recheck_after_revision": true,
+  "dimensions": {
+    "story_coherence": {
+      "score": 8,
+      "rationale": "Cause and effect now hold: the key is with Ilan, so she improvises with a knife, and the realisation beat gives the action its motive."
+    },
+    "continuity": {
+      "score": 8,
+      "rationale": "Both verified contradictions are resolved against ledger F003 and Hard Rule 2, with the continuity re-check confirming no new breaks."
+    },
+    "character_consistency": {
+      "score": 8,
+      "rationale": "Ilan is formal and exact and Mara keeps her compressed replies; the sibling contrast now works and matches both locked profiles."
+    },
+    "narrative_engagement": {
+      "score": 8,
+      "rationale": "The knife-and-wax image and the bell with its chalk circle keep curiosity high through to the closing line."
+    },
+    "emotional_impact": {
+      "score": 8,
+      "rationale": "The realisation that she only wanted a reason gives the break-in real guilt, and Ilan's unkind-part line adds sibling hurt."
+    },
+    "pacing": {
+      "score": 8,
+      "rationale": "Tight scenes, one clear turn at the door, and a call that ends the chapter at the right moment without lingering."
+    },
+    "dialogue": {
+      "score": 8,
+      "rationale": "Ilan's formal anger and Mara's one-word refusals are distinct, carry subtext, and contrast effectively without any exposition."
+    },
+    "language_quality": {
+      "score": 8,
+      "rationale": "Clean mechanics, controlled UK English, the repeated phrase was varied, and no AI-pattern phrases were found in the scan."
+    },
+    "genre_alignment": {
+      "score": 8,
+      "rationale": "The chalk-circled bell in the opened lamp room is a satisfying mystery beat that deepens rather than resolves the secret."
+    },
+    "factual_accuracy": {
+      "na": true,
+      "rationale": "Fiction chapter with no checkable real-world claims; scanned and found none."
+    }
+  },
+  "critical_failures": [],
+  "orchestrator_notes": "Both critical failures were fixed in the text and re-verified by the Continuity re-check; the revision also repaired the chapter's character turn, which was my real concern. I read the revised draft in full and approve at cycle two."
+}

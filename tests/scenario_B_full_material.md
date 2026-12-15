@@ -1,0 +1,10 @@
+# Scenario B: user provides complete characters and a story outline
+**Input (abridged):** Characters: *Captain Rhea Okafor* (52, retired tug captain, stubborn, speaks in nautical metaphors, secretly afraid of deep water since a drowning she failed to prevent); *Dev Mistry* (24, port-authority intern, over-explains, desperate to be taken seriously); *Harbourmaster Lund* (60, polite, corrupt). Outline: 1 Rhea refuses a salvage job; 2 Dev finds falsified manifests; 3 Lund offers Rhea a bribe; 4 Rhea takes the job to investigate; 5 storm, the wreck, Dev is trapped; 6 Rhea dives despite her fear; 7 Lund exposed; 8 Rhea and Dev part as colleagues.
+
+**Expected & checked behaviour**
+- Inquiry: asks only about what is missing (language, length, POV, ending tone, limits, setting/era): **none** of the character or outline fields. Brief §8 and §16 contain Rhea, Dev, Lund and the eight-beat outline **verbatim** under USER-LOCKED CANON. ✔
+- Character Agent: copies the three profiles under USER CANON; adds only `[added]` fields the user left empty (physical appearance, speech sample lines, relationships). Does not rename, age-shift or re-motivate anyone. ✔
+- Architect: maps the user's 8 beats onto a structure (three-act, midpoint at beat 4) and **raises a question instead of editing**: "Beat 3 (bribe) and beat 4 (she accepts) may read as a too-quick reversal; do you want a visible reason for the turn? Suggestion: Dev's falsified-manifest discovery gives her one." The user's outline is unchanged until they answer. ✔
+- Planner: expands each beat to chapters, flags that beats 5-6 are the only action set pieces and the middle (2-4) is talk-heavy, recommends adding a scene of physical jeopardy in beat 4, as a *proposal*. ✔
+- Orchestrator rule check: `character_betrayal` would fire if Rhea suddenly fearlessly dived in beat 4 (contradicts the user's fear); recorded in the Story Bible as a constraint on beat 6's emotional payoff. ✔
+**Honest note:** exercised by playing the agents on this input; no independent evaluator.

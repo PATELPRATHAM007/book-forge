@@ -1,0 +1,54 @@
+{
+  "chapter": 1,
+  "cycle": 1,
+  "reviews_completed": [
+    "literary_reviewer",
+    "continuity",
+    "language_editor"
+  ],
+  "recheck_after_revision": true,
+  "dimensions": {
+    "story_coherence": {
+      "score": 8,
+      "rationale": "The single added sentence plants the approved half-brother change without disturbing cause and effect anywhere in the chapter."
+    },
+    "continuity": {
+      "score": 9,
+      "rationale": "Downstream chapters two and three were re-verified against the new canon and need no edits; ledger entry F018 records the plant."
+    },
+    "character_consistency": {
+      "score": 8,
+      "rationale": "Ilan's courtesy and the key hand-off are untouched, and the new line is consistent with his characterisation as Odile's son."
+    },
+    "narrative_engagement": {
+      "score": 8,
+      "rationale": "Strong hook, ledger discovery, and the closing exchange are unchanged and still carry the chapter; the walk paragraph remains functional."
+    },
+    "emotional_impact": {
+      "score": 7,
+      "rationale": "Wary grief is still mostly implied, which is acceptable for an opening chapter now paid off by chapter three."
+    },
+    "pacing": {
+      "score": 8,
+      "rationale": "No change to rhythm; the added sentence sits inside an existing paragraph and costs nothing in momentum."
+    },
+    "dialogue": {
+      "score": 8,
+      "rationale": "Ilan's 'Of course' and Mara's request still carry subtext, and nothing in the dialogue was altered."
+    },
+    "language_quality": {
+      "score": 8,
+      "rationale": "Clean UK spelling and controlled rhythm; the new sentence matches the dry register of the surrounding prose."
+    },
+    "genre_alignment": {
+      "score": 8,
+      "rationale": "The plant adds a fair, unobtrusive clue consistent with the mystery's information schedule."
+    },
+    "factual_accuracy": {
+      "na": true,
+      "rationale": "Fiction chapter with no checkable real-world claims; scanned and found none."
+    }
+  },
+  "critical_failures": [],
+  "orchestrator_notes": "This reopen was user-authorised through the impact analysis; I verified the diff is one sentence and that Continuity re-verified chapters two and three. No new issues, so I approve the targeted revision at cycle one."
+}

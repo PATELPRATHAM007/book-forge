@@ -1,0 +1,1 @@
+Writer's Note ch1: Kept to brief. Chose to end on Ilan's non-question (quiet turn, as brief). New facts introduced (propose for ledger): the walk is 1.5 miles (from world file); note reads FOR WHEN YOU COME; the oilcloth wrapping. Unsure: is "wry" tone strong enough in the opening?

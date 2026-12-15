@@ -1,0 +1,131 @@
+{
+  "title": "The Salt Ledger",
+  "category": "fiction",
+  "genre": "literary mystery (novella)",
+  "created": "2026-12-14 08:03 UTC",
+  "phase": "writing",
+  "approvals": {
+    "brief": {
+      "at": "2026-12-14 08:03 UTC",
+      "note": "User said 'Yes, go ahead' to the 15-line brief"
+    },
+    "story_bible": {
+      "at": "2026-12-14 08:03 UTC",
+      "note": "User approved bible and the Ilan-as-keeper-of-silence ruling"
+    },
+    "outline": {
+      "at": "2026-12-14 08:03 UTC",
+      "note": "User approved outline"
+    }
+  },
+  "autonomy": "every_chapter",
+  "total_chapters": 6,
+  "chapters": {
+    "1": {
+      "status": "approved",
+      "cycle": 1,
+      "draft": "chapters/ch_01_draft_v1.md",
+      "draft_hash": "6f31cdbcc992ef2a700b616ce485af2ce08bfb8129b2135b73635cb3a8fea068",
+      "draft_words": 439,
+      "approved": "chapters/ch_01_approved.md",
+      "approved_hash": "6f31cdbcc992ef2a700b616ce485af2ce08bfb8129b2135b73635cb3a8fea068",
+      "approved_at": "2026-12-15 04:46 UTC",
+      "approved_words": 439,
+      "gate": {
+        "verdict": "PASS_ELIGIBLE",
+        "at": "2026-12-15 04:46 UTC",
+        "mean": 8.0,
+        "draft_hash": "6f31cdbcc992ef2a700b616ce485af2ce08bfb8129b2135b73635cb3a8fea068",
+        "warnings": []
+      }
+    },
+    "2": {
+      "status": "approved",
+      "cycle": 2,
+      "draft": "chapters/ch_02_draft_v2.md",
+      "draft_hash": "b18d48b5c11f8d20e4193b1eb726c7617ed675e65814d6c151eb40621486e5da",
+      "draft_words": 347,
+      "gate": {
+        "verdict": "PASS_ELIGIBLE",
+        "at": "2026-12-14 08:05 UTC",
+        "mean": 8.0,
+        "draft_hash": "b18d48b5c11f8d20e4193b1eb726c7617ed675e65814d6c151eb40621486e5da"
+      },
+      "approved": "chapters/ch_02_approved.md",
+      "approved_hash": "b18d48b5c11f8d20e4193b1eb726c7617ed675e65814d6c151eb40621486e5da",
+      "approved_at": "2026-12-14 08:05 UTC",
+      "approved_words": 347
+    },
+    "3": {
+      "status": "approved",
+      "cycle": 2,
+      "draft": "chapters/ch_03_draft_v2.md",
+      "draft_hash": "f749620d30af4a1346af7389c488c7d02d11b4e5df624d563b99c6272b65c4ba",
+      "draft_words": 317,
+      "gate": {
+        "verdict": "PASS_ELIGIBLE",
+        "at": "2026-12-15 04:46 UTC",
+        "mean": 7.88,
+        "draft_hash": "f749620d30af4a1346af7389c488c7d02d11b4e5df624d563b99c6272b65c4ba",
+        "warnings": []
+      },
+      "approved": "chapters/ch_03_approved.md",
+      "approved_hash": "f749620d30af4a1346af7389c488c7d02d11b4e5df624d563b99c6272b65c4ba",
+      "approved_at": "2026-12-15 04:46 UTC",
+      "approved_words": 317
+    },
+    "4": {
+      "status": "planned",
+      "cycle": 0
+    },
+    "5": {
+      "status": "planned",
+      "cycle": 0
+    },
+    "6": {
+      "status": "planned",
+      "cycle": 0
+    }
+  },
+  "log": [
+    "2026-12-14 08:03 UTC Project initialised.",
+    "2026-12-14 08:03 UTC Gate approved: brief. User said 'Yes, go ahead' to the 15-line brief",
+    "2026-12-14 08:03 UTC Phase -> foundation",
+    "2026-12-14 08:03 UTC Gate approved: story_bible. User approved bible and the Ilan-as-keeper-of-silence ruling",
+    "2026-12-14 08:03 UTC Phase -> planning",
+    "2026-12-14 08:03 UTC Planned 6 chapters.",
+    "2026-12-14 08:03 UTC Gate approved: outline. User approved outline",
+    "2026-12-14 08:03 UTC Phase -> writing",
+    "2026-12-14 08:04 UTC Chapter 1 begun.",
+    "2026-12-14 08:04 UTC Chapter 1 draft v1 submitted (412 words).",
+    "2026-12-14 08:04 UTC Chapter 1 gate (cycle 1): PASS_ELIGIBLE",
+    "2026-12-14 08:04 UTC Chapter 1 APPROVED and locked.",
+    "2026-12-14 08:04 UTC Chapter 2 begun.",
+    "2026-12-14 08:04 UTC Chapter 2 draft v1 submitted (265 words).",
+    "2026-12-14 08:04 UTC Chapter 2 gate (cycle 1): BLOCKED_CRITICAL",
+    "2026-12-14 08:05 UTC Chapter 2 draft v2 submitted (347 words).",
+    "2026-12-14 08:05 UTC Chapter 2 gate (cycle 2): PASS_ELIGIBLE",
+    "2026-12-14 08:05 UTC Chapter 2 APPROVED and locked.",
+    "2026-12-15 04:46 UTC Chapter 3 begun.",
+    "2026-12-15 04:46 UTC Chapter 3 draft v1 submitted (162 words).",
+    "2026-12-15 04:46 UTC Chapter 3 gate (cycle 1): BLOCKED_CRITICAL",
+    "2026-12-15 04:46 UTC Chapter 3 draft v2 submitted (317 words).",
+    "2026-12-15 04:46 UTC Chapter 3 gate (cycle 2): PASS_ELIGIBLE",
+    "2026-12-15 04:46 UTC Chapter 3 APPROVED and locked.",
+    "2026-12-15 04:46 UTC Chapter 1 REOPENED by user: User approved Option B: plant a half-brother hint in ch1 per Impact Analysis",
+    "2026-12-15 04:46 UTC Chapter 1 draft v1 submitted (439 words).",
+    "2026-12-15 04:46 UTC Chapter 1 gate (cycle 1): PASS_ELIGIBLE",
+    "2026-12-15 04:46 UTC Chapter 1 APPROVED and locked."
+  ],
+  "scan": {
+    "sha": "6307fe184216f78a6801889c4ec44ac8203de0da7fd3a2ded81b861161c3cedc",
+    "errors": 0,
+    "at": "2026-12-15 09:47 UTC"
+  },
+  "export": {
+    "format": "md",
+    "sha": "6307fe184216f78a6801889c4ec44ac8203de0da7fd3a2ded81b861161c3cedc",
+    "stage": null,
+    "at": "2026-12-15 09:47 UTC"
+  }
+}

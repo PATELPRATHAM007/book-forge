@@ -1,0 +1,54 @@
+{
+  "chapter": 3,
+  "cycle": 2,
+  "reviews_completed": [
+    "literary_reviewer",
+    "continuity",
+    "language_editor"
+  ],
+  "recheck_after_revision": true,
+  "dimensions": {
+    "story_coherence": {
+      "score": 8,
+      "rationale": "The pouch, the card and Mara's withholding follow causally from ch2 and resolve T003 exactly where the outline planned."
+    },
+    "continuity": {
+      "score": 8,
+      "rationale": "Knife, signal window and Ilan's knowledge state all match ledger F010-F012, and thread T003 is now resolved in the planned chapter."
+    },
+    "character_consistency": {
+      "score": 8,
+      "rationale": "Mara describes, handles the object like an archivist and acts under pressure with understatement, matching her profile and the style guide."
+    },
+    "narrative_engagement": {
+      "score": 8,
+      "rationale": "The one rendered line, the father's card and the ugly laugh pull the reader through; the withheld letters create strong forward pressure."
+    },
+    "emotional_impact": {
+      "score": 8,
+      "rationale": "Grief breaks through the control in the hands and the laugh, and the ending decision carries a genuine cost in the sibling relationship."
+    },
+    "pacing": {
+      "score": 7,
+      "rationale": "Efficient with good variation, though the stretch between the first letter line and the card runs slightly even."
+    },
+    "language_quality": {
+      "score": 8,
+      "rationale": "Clean UK mechanics, vivid specific detail replacing the earlier labelled emotions, and no AI-pattern phrases found in the scan."
+    },
+    "genre_alignment": {
+      "score": 8,
+      "rationale": "A fair, tense clue delivered through objects, with the key question deepened ('both') rather than answered, as the genre demands."
+    },
+    "factual_accuracy": {
+      "na": true,
+      "rationale": "Fiction chapter with no checkable real-world claims; scanned and found none."
+    },
+    "dialogue": {
+      "na": true,
+      "rationale": "The chapter contains no dialogue at all, so the dimension does not apply."
+    }
+  },
+  "critical_failures": [],
+  "orchestrator_notes": "The rewrite turned a report into a scene and I read it in full; the Reviewer's emotional audit is satisfied and the Continuity re-check is clean. Dialogue is not applicable because the chapter has none. I approve at cycle two."
+}
