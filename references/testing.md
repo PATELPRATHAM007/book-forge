@@ -9,8 +9,8 @@ tests** (the agents' judgment, run by following the skill). Be clear about which
 5. Regression log
 
 ## 1. Mechanical tests
-`python tests/test_bookctl.py -v` (59 tests, ~40–150 s depending on platform). Covers: scaffolding of all 15
-files + working records (`adaptive_writing_style_bible.md`, `provenance_log.md`, `style_sheet.md`); phase ordering and gate prerequisites; user gates need `--by-user`; chapters in
+`python tests/test_bookctl.py -v` (61 tests, ~40–200 s depending on platform). Covers: scaffolding of all 15
+files + working records (`adaptive_writing_style_bible.md`, `provenance_log.md`, `style_sheet.md`, and `review-init`/`review-check` for the 10 Review Department files); phase ordering and gate prerequisites; user gates need `--by-user`; chapters in
 order; approval impossible without a passing gate on the *current* draft hash; critical
 failures blocking despite high scores; thresholds (≤4 hard block, ≥6 floor, ≥7 critical
 dimensions, mean 7.5); invalid/rationale-free scorecards; N/A misuse; uniform-score

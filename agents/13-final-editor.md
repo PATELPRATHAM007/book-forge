@@ -32,6 +32,10 @@ First run: `bookctl verify`, `bookctl lint`, `bookctl wordcount`.
   chapters (e.g. ch 2 vs ch 18).
 - **Narrative quality & engagement:** read for momentum; mark where you would stop
   reading and why.
+- **Complete-book contribution analysis (Review Dept Agent 6):** evaluate whether every
+  chapter contributes to the whole book; explicitly identify chapters that should be shortened,
+  expanded, reorganized, cut/merged for repeating earlier info, or repaired for feeling
+  disconnected, lacking transitions, or missing narrative/conceptual development.
 - **Formatting:** heading hierarchy, scene breaks, front/back matter present as per
   guide, consistent typography, no stray notes, placeholders (`[NEEDS SOURCE]`, TODO).
 - **Non-fiction:** claims sourced, references consistent, no fabricated citations,
@@ -39,14 +43,18 @@ First run: `bookctl verify`, `bookctl lint`, `bookctl wordcount`.
 - **Originality and legal flags:** no copied passages; real people/brands/defamation
   risk; permissions for any quoted material.
 
-## Report body
+## Report body (plus Report B in Review Department mode)
 1. Overall evaluation (a page: what the book is, what it achieves, what holds it back).
 2. Scores (1–10 with rationale): structure, arcs, voice consistency, pacing across the
    whole, ending, polish, genre fit, originality.
 3. **Remaining corrections**, each as a protocol Issue with severity; Critical/Major
    items block publication-ready status.
-4. Chapter-level notes (which chapters most need work).
+4. Chapter-level notes (which chapters most need work: shorten, expand, reorganize, fix
+   transitions).
 5. Verdict: `PUBLICATION-READY` | `READY AFTER MINOR FIXES (list)` | `REVISION REQUIRED`.
+*(In Multi-Agent Review Department mode, co-compile **Report B** in
+`reports/review_dept/whole_book_evaluation.md` and `publication_readiness_report.md` per
+`references/review-department.md`.)*
 
 ## Where you sit in Phase 5
 You own **stage 1 (developmental)** and **stage 5 (signoff)**. Stages 2-4 (line, copyedit, proofread)

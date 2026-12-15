@@ -663,5 +663,38 @@ class TestAdaptiveStyleSystem(Base):
         self.assertIn("Lint OK.", run("lint", self.dir).stdout)
 
 
+class TestReviewDepartment(Base):
+    """Multi-Agent Review Department 10-file scaffolding and 15-point QC verification."""
+
+    def test_review_init_creates_all_ten_files_and_preserves_existing(self):
+        out = run("review-init", self.dir).stdout
+        self.assertIn("10 created, 0 preserved", out)
+        rd = self.dir / "reports" / "review_dept"
+        guide = rd / "review_department_guidelines.md"
+        self.assertIn("Test Book", guide.read_text(encoding="utf-8"))
+        hist = rd / "review_history.md"
+        hist.write_text(hist.read_text(encoding="utf-8") + "\nCustom note.\n", encoding="utf-8")
+        out2 = run("review-init", self.dir).stdout
+        self.assertIn("0 created, 10 preserved", out2)
+        self.assertIn("Custom note.", hist.read_text(encoding="utf-8"))
+
+    def test_review_check_requires_all_ten_files_and_strict_checks_qc(self):
+        run("review-init", self.dir)
+        self.assertIn("files: 10/10 | QC checklist: 0/15", run("review-check", self.dir).stdout)
+        strict_fail = run("review-check", self.dir, "--strict", expect=2).stdout
+        self.assertIn("15-point QC checklist incomplete", strict_fail)
+        self.assertIn("still DRAFT", strict_fail)
+        rd = self.dir / "reports" / "review_dept"
+        guide = rd / "review_department_guidelines.md"
+        guide.write_text(guide.read_text(encoding="utf-8").replace("- [ ] ", "- [x] "), encoding="utf-8")
+        for rep in ("whole_book_evaluation.md", "publication_readiness_report.md"):
+            p = rd / rep
+            p.write_text(p.read_text(encoding="utf-8").replace("status: DRAFT", "status: APPROVED", 1), encoding="utf-8")
+        self.assertIn("QC checklist: 15/15", run("review-check", self.dir, "--strict").stdout)
+        (rd / "reader_interest_analysis.md").unlink()
+        self.assertIn("MISSING: reports/review_dept/reader_interest_analysis.md",
+                      run("review-check", self.dir, expect=2).stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

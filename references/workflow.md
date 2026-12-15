@@ -133,6 +133,12 @@ brief decided; a human proofread before sale. Log human feedback in `reviewer_fe
 and run it through the revision loop. Weight patterns (3+ readers), not single opinions.
 **Then:** optional S4 Publishing Package (metadata, blurb, front/back matter, query/proposal, AI-use
 statement from `provenance_log.md`), S5 Originality/permissions, `export --format docx`, `pack`.
+**Full Review Department Audit (`references/review-department.md`):** During Phase 5 (or on a
+standalone complete-manuscript evaluation request), run `bookctl review-init <dir>` to create
+the 10 persistent review files in `reports/review_dept/`, dispatch all 8 review specialists
+(Agents 9, 11, 13, 14, 17–20) independently on the same locked manuscript version, log
+conflicts and prioritized tasks, complete Report A + Report B and the 15-point QC checklist,
+and verify with `bookctl review-check <dir>`.
 
 ## 8. Autonomy modes and session pacing
 - `every_chapter`: show the user the Chapter Dashboard and wait for a "continue/adjust".

@@ -52,6 +52,18 @@ STYLE_BIBLE_SECTIONS = [
     "19. Examples of Writing to Avoid",
     "20. Consistency Rules",
 ]
+REVIEW_DEPT_FILES = [
+    "review_department_guidelines.md",
+    "chapter_wise_review_reports.md",
+    "whole_book_evaluation.md",
+    "reader_interest_analysis.md",
+    "strengths_and_weaknesses.md",
+    "publication_readiness_report.md",
+    "review_disagreement_log.md",
+    "revision_priority_tracker.md",
+    "review_history.md",
+    "chapter_quality_tracker.md",
+]
 PHASES = ["discovery", "foundation", "planning", "writing", "final_review", "complete"]
 USER_GATES = ["brief", "story_bible", "outline"]
 GATE_REQUIRES_PHASE = {"brief": "discovery", "story_bible": "foundation", "outline": "planning"}
@@ -830,6 +842,63 @@ def cmd_style_check(a):
     sys.exit(2 if bad else 0)
 
 
+def cmd_review_init(a):
+    """Scaffold the 10 persistent Multi-Agent Review Department files under reports/review_dept/."""
+    proj = Path(a.dir); st = load(proj)
+    rd_dir = proj / "reports" / "review_dept"
+    rd_dir.mkdir(parents=True, exist_ok=True)
+    subs = {"{{TITLE}}": st.get("title", "Untitled"), "{{CATEGORY}}": st.get("category", "fiction"),
+            "{{GENRE}}": st.get("genre") or "TBD", "{{DATE}}": now()}
+    created, preserved = 0, 0
+    for name in REVIEW_DEPT_FILES:
+        dest = rd_dir / name
+        if dest.exists() and not a.force:
+            preserved += 1
+            continue
+        src = TEMPLATE_DIR / "review_dept" / name
+        text = src.read_text(encoding="utf-8") if src.exists() else f"# {name}\n"
+        for k, v in subs.items():
+            text = text.replace(k, v)
+        dest.write_text(text, encoding="utf-8")
+        created += 1
+    log(st, f"Review Department docs initialised ({created} created, {preserved} preserved).")
+    save(proj, st)
+    print(f"Review Department at {rd_dir}: {created} created, {preserved} preserved.")
+
+
+def cmd_review_check(a):
+    """Verify the 10 persistent Review Department files (and 15-point QC checklist under --strict)."""
+    proj = Path(a.dir); st = load(proj)
+    rd_dir = proj / "reports" / "review_dept"
+    missing = [name for name in REVIEW_DEPT_FILES if not (rd_dir / name).exists()]
+    if missing:
+        print(f"REVIEW DEPT INCOMPLETE ({len(REVIEW_DEPT_FILES) - len(missing)}/{len(REVIEW_DEPT_FILES)} files):")
+        for m in missing:
+            print(f"  MISSING: reports/review_dept/{m}")
+        sys.exit(2)
+    guide = (rd_dir / "review_department_guidelines.md").read_text(encoding="utf-8")
+    checked = len(re.findall(r"^- \[[xX]\] ", guide, re.M))
+    unchecked = len(re.findall(r"^- \[ \] ", guide, re.M))
+    draft_reports = []
+    for rep in ("whole_book_evaluation.md", "publication_readiness_report.md"):
+        txt = (rd_dir / rep).read_text(encoding="utf-8")
+        head = txt.split("---")[1] if txt.count("---") >= 2 else txt[:500]
+        m = re.search(r"^status:\s*([A-Za-z_-]+)", head, re.M)
+        if not m or m.group(1).upper() == "DRAFT":
+            draft_reports.append(rep)
+    print(f"REVIEW DEPT: {st['title']} | files: {len(REVIEW_DEPT_FILES)}/{len(REVIEW_DEPT_FILES)} | "
+          f"QC checklist: {checked}/{checked + unchecked} complete")
+    bad = False
+    if a.strict:
+        if unchecked or checked < 15:
+            bad = True
+            print(f"  STRICT: 15-point QC checklist incomplete ({checked} checked, {unchecked} remaining).")
+        if draft_reports:
+            bad = True
+            print(f"  STRICT: report(s) still DRAFT: {', '.join(draft_reports)}")
+    sys.exit(2 if bad else 0)
+
+
 def cmd_lint(a):
     proj = Path(a.dir); st = load(proj)
     issues, notes = [], []
@@ -1074,6 +1143,10 @@ def main():
     add("lint", cmd_lint, help="Check required files, ledger, threads, summaries")
     add("style-check", cmd_style_check, (["--strict"], dict(action="store_true")),
         help="Verify adaptive_writing_style_bible.md has all 20 required sections (and is populated/approved with --strict)")
+    add("review-init", cmd_review_init, (["--force"], dict(action="store_true")),
+        help="Create the 10 persistent Multi-Agent Review Department files under reports/review_dept/")
+    add("review-check", cmd_review_check, (["--strict"], dict(action="store_true")),
+        help="Verify all 10 Review Department files exist (and 15-point QC + final reports complete under --strict)")
     add("wordcount", cmd_wordcount, help="Word counts per chapter")
     add("export", cmd_export, (["--format"], dict(choices=["md", "docx"], default="md")),
         help="Compile manuscript (md) or write a .docx")

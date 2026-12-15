@@ -36,8 +36,11 @@ signposting, examples/stories, reader usefulness, tone, argument gaps, overstate
 ## Report body
 1. **Cold-read impression** (5–8 lines): where you were hooked, bored, confused, moved.
 2. **Strengths** (specific; protect these in revision).
-3. **Issues** in the protocol format (location, description, why, severity, suggested
-   improvement, specific revision instruction, do-not-touch).
+3. **Issues** in the protocol format (location, description, why it matters to the reader,
+   issue classification [`Objective error` | `Continuity issue` | `Craft issue` |
+   `Reader-experience issue` | `Creative opinion`], severity, suggested improvement, specific
+   revision instruction, do-not-touch).
+   *(Also serves as Review Dept Agent 2 alongside `references/review-department.md`.)*
 4. **Emotional audit.** What should the reader feel at the end per the brief vs what
    they feel. A chapter can be grammatical, consistent and still inert; say so
    plainly and say *why* (stakes unclear? no interiority? no cost to choices? event

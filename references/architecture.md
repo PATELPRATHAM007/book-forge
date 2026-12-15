@@ -30,7 +30,7 @@ as a separate function).
 | **Context management** | Tiered loading policy (`memory-structure.md`): summaries and ledgers for the whole book, full text only for the previous chapter |
 | **Evaluation and testing** | Rubric + critical-failure rules; scenario tests A–G (`testing.md`); script unit tests |
 | **Error handling** | Rejection of vague reports, hash checks, cycle caps, escalation, recovery procedures |
-| **Simplicity** | Core team of 15; optional modules only on triggers; no agent exists without a measurable job |
+| **Simplicity** | Core team of 15 + 4 Review Department specialists (17–20) + S1–S6 optional modules on triggers; no agent exists without a measurable job |
 
 Known limits to be honest about: a model that both writes and reviews can share blind
 spots (mitigated by role isolation, evidence-based continuity checks, and the user's
@@ -47,15 +47,16 @@ session protocol). Human judgment on taste remains the user's.
                         └───────┬────────────────────┘
      TASK / REVISION_ORDER ▼    ▲ REPORT (structured only)
  ┌──────────────┬──────────────┼──────────────┬───────────────┐
- │ DISCOVERY    │ FOUNDATION   │ WRITING LOOP │ FINAL         │
- │ 2 Inquiry    │ 3 Genre Res. │ 8 Writer     │ 13 Final Ed.  │
- │              │ 4 Architect  │ 9 Reviewer   │ (+S4, S5)     │
- │              │ 5 Character  │ 10 Continuity│ 14 Deep Reader│
- │              │ 6 World      │ 14 Deep Rdr. │ 15 Style Arch.│
- │              │ 7 Planner    │ 11 Copy Ed.  │  (book pass)  │
- │              │ 15 Style Arch│ 12 Fact-Chk  │               │
- │              │              │ (+S1,S2,S3,S6)│              │
- └──────────────┴──────────────┴──────────────┴───────────────┘
+ │ DISCOVERY    │ FOUNDATION   │ WRITING LOOP │ FINAL / REVIEW DEPT   │
+ │ 2 Inquiry    │ 3 Genre Res. │ 8 Writer     │ 13 Final Ed. (Dept 6) │
+ │              │ 4 Architect  │ 9 Reviewer   │ 14 Deep Rdr. (Dept 7) │
+ │              │ 5 Character  │ 10 Continuity│ 15 Style Arch.        │
+ │              │ 6 World      │ 14 Deep Rdr. │ 17 Market/Reader (3)  │
+ │              │ 7 Planner    │ 11 Copy Ed.  │ 18 Strengths/Wk  (4)  │
+ │              │ 15 Style Arch│ 12 Fact-Chk  │ 19 Ch. Evaluator (5)  │
+ │              │              │ (+S1,S2,S3,S6│ 20 Genre/Aud.    (8)  │
+ │              │              │              │ (+S4, S5)             │
+ └──────────────┴──────────────┴──────────────┴───────────────────────┘
         ▲ read / write ▼   persistent memory: 15 core files + adaptive style bible + state.json + reports/ + chapters/
 ```
 

@@ -55,6 +55,14 @@ quotes (or on a standalone quote request), invoke Agent 16 (`agents/16-quote-wri
 `adaptive_writing_style_bible.md` and `references/quote-craft-library.md`, have Literary
 Reviewer and Deep Reader audit craft/emotional truth (plus Fact-Checker for any attributed
 real quotes), and approve the final selection.
+**Multi-Agent Review Department (`references/review-department.md`):** For Phase 5
+whole-book evaluations or standalone manuscript audits, scaffold `reports/review_dept/`
+(`bookctl review-init`), lock the exact approved manuscript version, dispatch all 8 review
+specialists (Agents 9, 11, 13, 14, and 17–20) independently, log conflicts in
+`review_disagreement_log.md` (investigating personally—agreement count never equals truth),
+prioritize revisions by impact in `revision_priority_tracker.md`, enforce the 15-point QC
+checklist, and verify via `bookctl review-check` without letting review docs overwrite
+`manuscript.md`.
 Do not run an agent "for completeness" if it adds nothing: e.g. skip the Fact-Checker on a
 chapter with no real-world claims, and say so in the log.
 
