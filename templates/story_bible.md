@@ -14,7 +14,7 @@ status: DRAFT
 ## 4. Central conflict, stakes, ticking clock
 ## 5. Cast summary (details in character_profiles.md)
 ## 6. World summary and HARD RULES (details in world_building.md)
-## 7. Narrative perspective, tense, voice (details in writing_style_guide.md)
+## 7. Narrative perspective, tense, voice (summary; full 20-part spec in adaptive_writing_style_bible.md & mechanics in writing_style_guide.md)
 ## 8. Ending (and the exact emotional note it must land on)
 ## 9. Key reveals and when they land
 ## 10. Things this book will NOT do (anti-clichés, content limits)

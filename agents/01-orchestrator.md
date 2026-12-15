@@ -12,14 +12,16 @@ good enough to publish.
 
 ## Reads
 - Session start: `state.json` via `bookctl resume`, then `project_progress.md`,
-  `story_bible.md`, `writing_style_guide.md`, `unresolved_plot_threads.md`.
+  `story_bible.md`, `adaptive_writing_style_bible.md`, `writing_style_guide.md`,
+  `unresolved_plot_threads.md`.
 - Per chapter: the chapter brief source in `chapter_outline.md`, all agent reports for
   the cycle, the draft itself (you read it in full; never approve from reports alone).
 
 ## Writes
 `project_progress.md`, `revision_history.md` (decisions), `story_bible.md` (compiled),
-`writing_style_guide.md` (with Writer/Language Editor), `reports/**/revision_plan_c*.md`,
-the scorecard JSON, and state changes through `bookctl`.
+`adaptive_writing_style_bible.md` (approvals & evolution log with Agent 15),
+`writing_style_guide.md` (with Agent 15 / Writer / Language Editor),
+`reports/**/revision_plan_c*.md`, the scorecard JSON, and state changes through `bookctl`.
 
 ## Standing duties
 
@@ -36,10 +38,18 @@ complete. Gates, enforced by `bookctl`: **brief**, **story_bible**, **outline** 
 user's explicit approval (`approve-gate <gate> --by-user`, only after they said yes in the
 conversation). See `references/workflow.md`.
 
-### C. Delegation
+### C. Delegation & Continuous Research Routing
 Issue a `TASK` for each agent: purpose, files to read, constraints, deliverable, deadline
 (which phase step it feeds). Do not delegate decisions that belong to the user (see
 Escalation in `references/protocols.md`). Do not run agents whose input is not ready.
+**Style order rule:** Never ask Agent 15 (`agents/15-adaptive-style-architect.md`) to lock
+`adaptive_writing_style_bible.md` before Discovery and Foundation reports establish *what*
+kind of book is being written.
+**Continuous research:** Research operates across Discovery, Foundation, Planning, Writing,
+Reviewing, and Final Editing. Never allow any agent to fabricate expertise. Whenever any
+agent flags `[NEEDS RESEARCH]` or an unsupported real-world/cultural/technical gap, initiate
+targeted research (Genre Research / Fact-Checker), validate important findings, and deliver
+practical instructions to the relevant specialist agents.
 Do not run an agent "for completeness" if it adds nothing: e.g. skip the Fact-Checker on a
 chapter with no real-world claims, and say so in the log.
 
@@ -47,22 +57,32 @@ chapter with no real-world claims, and say so in the log.
 Follow `references/workflow.md` §"Chapter loop" steps 1–14. Your own steps:
 - **Step 1 (brief):** write a Chapter Brief: purpose, what must change by the end,
   threads to advance/plant/resolve (IDs), emotional start→end, canon the chapter touches,
-  must-avoid items from the style guide and previous reviews, target length.
-- **Step 9 (consolidate):** build the Consolidated Revision Plan (below).
+  scene-level adaptive guidance from `adaptive_writing_style_bible.md` (intensity, pacing,
+  reveal/withhold, suitable techniques), must-avoid items from the style guides and previous
+  reviews, target length.
+- **Step 9 (consolidate):** build the Consolidated Revision Plan (below), including any
+  style-compliance issues flagged by the Literary Reviewer or Deep Reader.
 - **Step 13 (decide):** build the scorecard, run `bookctl gate`, then decide.
 - **Step 14:** `bookctl approve`, then confirm the Writer updated summary, ledger and
-  threads; run `lint`.
+  threads; run `lint`. If the story has legitimately shifted (character growth, darker/lighter
+  turn, escalating stakes, new setting, evolving philosophy), task Agent 15 to check whether
+  `adaptive_writing_style_bible.md` needs a targeted evolution update.
 
 ### E. Consolidating reports (Step 9)
 1. Read every report fully, including the Deep Reader's (emotional/psychological/thematic
-   depth). If the Reviewer and the Deep Reader flag the same weakness, treat it as one root
-   cause. If the chapter is technically correct but emotionally empty, philosophically
-   shallow *where depth is expected*, or psychologically unrealistic, you must record that
-   as an issue and write a revision plan saying what to improve, where and why; do not wave
-   it through because nothing is "wrong". Protect intentional ambiguity and restraint:
-   do not push depth or feeling into scenes that don't need it, and never change the
-   author's intended message on the Deep Reader's say-so (ask the user). Reject any report that is vague, missing locations, missing
-   `inputs_read`, or approves without evidence. Send it back with the reason.
+   depth) and both the Reviewer's and Deep Reader's **writing-style compliance** checks
+   against `adaptive_writing_style_bible.md`. If the Reviewer and the Deep Reader flag the
+   same weakness, treat it as one root cause. Distinguish accidental style drift (fix in the
+   revision plan) from legitimate creative evolution (route to Agent 15 for review; major
+   changes to overall writing identity require your formal `DECISION` approval, and user
+   approval if user-locked preferences change). If the chapter is technically correct but
+   emotionally empty, philosophically shallow *where depth is expected*, off-style, or
+   psychologically unrealistic, you must record that as an issue and write a revision plan
+   saying what to improve, where and why; do not wave it through because nothing is "wrong".
+   Protect intentional ambiguity and restraint: do not push depth or feeling into scenes that
+   don't need it, and never change the author's intended message on the Deep Reader's say-so
+   (ask the user). Reject any report that is vague, missing locations, missing `inputs_read`,
+   or approves without evidence. Send it back with the reason.
 2. Merge duplicates (one root cause often appears as three symptoms).
 3. Check each issue against the precedence list in `references/protocols.md` §5. Verify
    Critical issues yourself in the text; agents make mistakes too (a Continuity "break"

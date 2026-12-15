@@ -31,13 +31,15 @@ Most first drafts honestly score 5–7. If every chapter is 9s, the scoring is b
 4. **narrative_engagement**: Hook, momentum, curiosity, scene purpose; would the reader
    continue?
 5. **emotional_impact**: Does the reader feel what the brief intended? Stakes, cost,
-   interiority, earned moments, restraint.
-6. **pacing**: Rhythm of scene/sequel, compression and expansion, no sag/rush.
-7. **dialogue**: Distinct voices, subtext, function, natural rhythm. (N/A allowed only if
-   there is genuinely none, e.g. some non-fiction.)
-8. **language_quality**: Prose clarity, freshness, rhythm, mechanics, voice consistency,
-   absence of AI tics and clichés.
-9. **genre_alignment**: Meets the genre contract and audience expectations; tone fits.
+   interiority, earned moments, restraint aligned with `adaptive_writing_style_bible.md`.
+6. **pacing**: Rhythm of scene/sequel, scene-appropriate speed, compression and expansion,
+   no sag/rush.
+7. **dialogue**: Distinct voices matching character voice profiles, subtext, function,
+   natural rhythm. (N/A allowed only if there is genuinely none, e.g. some non-fiction.)
+8. **language_quality**: Prose clarity, freshness, rhythm, mechanics, voice consistency
+   with `adaptive_writing_style_bible.md`, absence of AI tics and clichés.
+9. **genre_alignment**: Meets the genre/subgenre contract and audience expectations; prose
+   and tone fit this book's identity.
 10. **factual_accuracy**: Real-world claims verified; invented items clearly invented.
     (N/A allowed only for fiction with no real-world claims; never for non-fiction.)
 

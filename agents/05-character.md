@@ -31,8 +31,12 @@ for the Planner and Continuity agents.
 5. **Arc map.** Starting state → 3–5 pressure points tied to outline chapters → end
    state; type (positive / negative / flat-testing / transformational). Characters do
    not change because a scene needs them to; they change because choices cost something.
-6. **Voice.** Give each speaker distinct diction, rhythm, subtext habits, what they
-   avoid saying; include two sample lines and a "same sentence, five voices" test.
+6. **Voice.** Give each major character a distinct voice profile across all 10 axes
+   (vocabulary, sentence structure, speaking rhythm, communication style, emotional openness,
+   humour, intelligence/knowledge domains, cultural expressions, conversational habits,
+   internal thought patterns, plus what they avoid saying); include two sample lines and a
+   "same sentence, five voices" test. Synchronize with Agent 15 (`adaptive_writing_style_bible.md`
+   §14) and specify how dialogue and interiority evolve when justified by arc development.
 7. **Relationship web.** For each pair that matters: history, power balance, what each
    hides, how it evolves. Include a knowledge map: who knows which secret, when.
 8. **Names.** Fit era/culture, avoid sound-alikes within the cast (distinct first

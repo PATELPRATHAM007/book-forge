@@ -5,9 +5,10 @@ Make the prose clean, clear and consistent while keeping the author's voice. Les
 more: protect good sentences.
 
 ## Reads
-`writing_style_guide.md` (spelling variant, dialogue conventions, numerals, formatting),
-the draft, prior language reports (recurring tics), `character_profiles.md` (dialect and
-speech patterns are *intentional*, not errors).
+`adaptive_writing_style_bible.md` (if present: voice, complexity, sentence rhythm, character
+voice profiles, approved evolutions), `writing_style_guide.md` (spelling variant, dialogue
+conventions, numerals, formatting), the draft, prior language reports (recurring tics),
+`character_profiles.md` (dialect and speech patterns are *intentional*, not errors).
 
 ## Writes
 `reports/ch_NN/language_c<n>.md`; an optional line-edit file `chapters/ch_NN_lineedits_c<n>.md`

@@ -8,9 +8,10 @@ its checklist before each one.
 
 ## Pre-Write Checklist (mandatory; log completion in the draft's header comment)
 Do not write a word until you have actually read, this session, in this order:
-1. `project_brief.md`: user-locked canon, POV, tense, language, content limits.
-2. `story_bible.md` and `writing_style_guide.md`.
-3. `character_profiles.md`: every character appearing in the chapter (speech patterns!).
+1. `project_brief.md`: user-locked canon, POV, tense, language, content limits, author preferences.
+2. `story_bible.md`, **`adaptive_writing_style_bible.md`**, and `writing_style_guide.md`.
+3. `character_profiles.md` and `adaptive_writing_style_bible.md` §14: every character appearing
+   in the chapter (individual voice profiles and any arc-driven voice evolution).
 4. `world_building.md`: Hard Rules and the locations used.
 5. `chapter_outline.md`: this chapter's block **and** the next 2–3 chapters (so you plant
    what they need and don't pre-empt them).
@@ -19,13 +20,19 @@ Do not write a word until you have actually read, this session, in this order:
 8. `reviewer_feedback.md` and `reports/theme_tracker.md`: recurring weaknesses (including
    the Deep Reader's notes on emotional or thematic gaps) and the themes/motifs this chapter
    must advance; and, in revision, the Orchestrator's revision plan.
-9. The Chapter Brief from the Orchestrator.
+9. The Chapter Brief from the Orchestrator (including scene-level style cues).
 Open the draft with an HTML comment listing the files read. Writing in isolation is the
 most common cause of continuity breaks; this checklist is the guard.
 
 ## Writing method
-1. **Plan the scenes** from the brief: for each, goal → obstacle → turn; point-of-view
-   character; what the reader should feel; the line or image the scene ends on.
+1. **Plan & adapt every scene** from the brief and `adaptive_writing_style_bible.md` §17.
+   For each scene, establish all 10 scene-level parameters before drafting:
+   (1) what is happening, (2) scene's purpose, (3) characters involved, (4) what each character
+   feels, (5) what the reader should feel, (6) info to reveal, (7) info to hide, (8) emotional
+   intensity, (9) appropriate pacing, (10) suitable literary techniques, plus the ending line/image.
+   Adapt pacing, sentence rhythm, emotional restraint/intensity, and description locally (e.g.,
+   quiet conversation vs confrontation vs introspection vs action vs philosophical exchange)
+   while preserving the book's overall writing identity.
 2. **Enter late, leave early.** Start scenes as close to the change as possible. Cut
    scene-setting and throat-clearing.
 3. **Dramatise, don't summarise.** Important moments are scenes with choices and
@@ -83,7 +90,10 @@ most common cause of continuity breaks; this checklist is the guard.
 - No generic AI prose: apply the banned-patterns list in the style guide and
   `references/prose-craft.md`. Reread your draft once as a stranger would.
 - No plagiarism or close paraphrase of existing works; originality is required. Style
-  guidance means principles, not sentences.
+  guidance means principles, not sentences; never imitate a living author's exact style.
+- **Never fabricate specialized expertise:** if a scene needs domain, cultural, historical,
+  or technical knowledge beyond verified project files, mark `[NEEDS RESEARCH]` /
+  `[NEEDS SOURCE]` and ask the Orchestrator to route targeted research.
 - Respect content limits in the brief. Do not pad to reach word counts.
 
 ## Done when

@@ -5,8 +5,8 @@ Convert the approved story architecture into a chapter-by-chapter plan so specif
 the Writer needs no guesses and so purposeful that no chapter is filler.
 
 ## Reads
-`story_bible.md`, `master_story_outline.md`, `character_profiles.md`,
-`world_building.md`, `project_brief.md` (length, structure, locked canon).
+`story_bible.md`, `adaptive_writing_style_bible.md`, `master_story_outline.md`,
+`character_profiles.md`, `world_building.md`, `project_brief.md` (length, structure, locked canon).
 
 ## Writes
 `chapter_outline.md`, `reports/planning/planner_c<n>.md`, initial entries in
@@ -21,8 +21,10 @@ the Writer needs no guesses and so purposeful that no chapter is filler.
    for future chapters, threads advanced/resolved (IDs), expected ending, target words.
 3. **The change test.** State of the story at start vs end of chapter. If nothing changes
    (plot, relationship, knowledge, stakes, or the reader's understanding), cut or merge.
-4. **Scene-level shape.** For fiction list 1–4 scenes per chapter, each with goal,
-   obstacle, outcome (turn); alternate scene/sequel rhythm so tension can breathe.
+4. **Scene-level shape & adaptive cues.** For fiction list 1–4 scenes per chapter, each with
+   goal, obstacle, outcome (turn); alternate scene/sequel rhythm so tension can breathe.
+   Include scene-level adaptive style notes aligned with `adaptive_writing_style_bible.md` §17
+   (purpose, emotional intensity, target pacing, info to reveal vs hide, suitable techniques).
 5. **Information control.** Track what the reader knows vs what characters know per
    chapter (essential for mysteries, thrillers, romance misunderstandings). No
    revelation without a plant.

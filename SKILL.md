@@ -83,6 +83,7 @@ report, unless asked.
 | 12 | Fact-Checking & Authenticity | `agents/12-fact-checker.md` | 2, 4 |
 | 13 | Final Manuscript Editor | `agents/13-final-editor.md` | 5 |
 | 14 | Deep Reader: Emotional Intelligence & Philosophical Analysis | `agents/14-deep-reader.md` | 2–5 |
+| 15 | Adaptive Literary Style Architect | `agents/15-adaptive-style-architect.md` | 2–5 |
 | S1–S5 | Dialogue · Pacing/Suspense · Sensitivity · Publishing Package · Originality | `agents/optional-specialists.md` | on trigger only |
 
 ## Phases and gates (full detail: `references/workflow.md`)
@@ -96,8 +97,9 @@ report, unless asked.
   delegated, and settles authorship mode, publication route, length sanity, comps and the human
   review plan; compiles `project_brief.md`. User approves.
 - **2 Foundation:** Genre → Architect → Character → World reports (the Deep Reader can
-  stress-test the planned emotional arcs and theme); you resolve conflicts and compile
-  `story_bible.md`. User approves before manuscript prose.
+  stress-test the planned emotional arcs and theme); once the book's identity is clear, the
+  Adaptive Literary Style Architect builds `adaptive_writing_style_bible.md` (20 sections);
+  you resolve conflicts and compile `story_bible.md`. User approves before manuscript prose.
 - **3 Planning:** Planner writes `chapter_outline.md`; Continuity seeds threads/ledger;
   you stress-test the plan; `plan-chapters N`. User approves.
 - **4 Writing:** the 14-step chapter loop (below).
@@ -113,15 +115,15 @@ Brief → Writer (after Pre-Write Checklist) → Reviewer ∥ Deep Reader ∥ Co
 listed → Reviewer + Continuity re-check → scorecard → `bookctl gate` → `bookctl approve` →
 update summary, ledger, threads, progress → `bookctl lint`.
 
-## Project memory (15 files + state)
+## Project memory (15 core files + working records + state)
 
 `project_brief.md · story_bible.md · genre_research.md · character_profiles.md ·
 world_building.md · master_story_outline.md · chapter_outline.md · continuity_ledger.md ·
-unresolved_plot_threads.md · writing_style_guide.md · chapter_summaries.md ·
-reviewer_feedback.md · revision_history.md · manuscript.md · project_progress.md`, plus
-`state.json`, `chapters/`, `reports/`. Ownership, loading tiers and line formats:
-`references/memory-structure.md`. `manuscript.md` is rebuilt from approved chapters; never
-hand-edit it.
+unresolved_plot_threads.md · adaptive_writing_style_bible.md · writing_style_guide.md ·
+chapter_summaries.md · reviewer_feedback.md · revision_history.md · manuscript.md ·
+project_progress.md`, plus `provenance_log.md`, `style_sheet.md`, `state.json`, `chapters/`,
+`reports/`. Ownership, loading tiers and line formats: `references/memory-structure.md`.
+`manuscript.md` is rebuilt from approved chapters; never hand-edit it.
 
 ## bookctl cheat-sheet
 
@@ -140,7 +142,7 @@ hand-edit it.
 | Reopen locked chapter | `reopen n --reason "…" --authorized-by orchestrator\|user [--level structural\|content\|copy]` |
 | Phase-5 stage done | `final-stage --report <file>` (proofread needs a fresh `export` + clean `scan`) |
 | Mechanical proofreading, AI-tell/repetition census | `scan` (manuscript) · `scan --file x.md` |
-| Integrity / lint | `verify` · `lint` |
+| Integrity / lint / style bible | `verify` · `lint` · `style-check` |
 | Output | `wordcount` · `export --format md\|docx` · `pack` |
 
 ## Quality gate (summary; details `references/quality-rubric.md`)
@@ -178,6 +180,7 @@ invented anecdotes, and the user's own material for personal stories.
 |---|---|
 | Any agent step | that agent's file in `agents/` |
 | Writing or editing prose | `references/prose-craft.md` |
+| Adaptive style architecture, genre/scene/character adaptation | `references/adaptive-style-system.md` & `agents/15-adaptive-style-architect.md` |
 | Judging emotional, psychological, thematic depth | `agents/14-deep-reader.md` |
 | Writing a report, resolving conflicts, escalating | `references/protocols.md` |
 | Phase logic, cycles, resume, change control | `references/workflow.md` |

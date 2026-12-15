@@ -7,6 +7,7 @@ Chapter: 04 — "Title"                 Cycle: 1        Draft hash: <short>
 Overall Status: Revision Required | Approved | Escalate
 
 Reports received: Reviewer ✔ Deep Reader ✔ Continuity ✔ Language ✔ Fact-check (n/a: no real-world claims)
+Style compliance (`adaptive_writing_style_bible.md`): checked by Reviewer + Deep Reader ✔
 Rejected/returned reports: (none | which and why)
 
 Verified-by-Orchestrator Critical issues:
@@ -76,6 +77,7 @@ Purpose: what must be different by the end
 Must happen: …
 Characters / POV / location / time: …
 Emotional arc: start → end
+Style & scene cues (`adaptive_writing_style_bible.md`): intensity, target pacing per scene, descriptions focus, literary techniques allowed/avoided
 Threads: plant T008; advance T004; resolve none
 Canon touched: ledger IDs F003, F009; world Hard Rule 2
 Reveal limits: reader may learn X, must NOT yet learn Y

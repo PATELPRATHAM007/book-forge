@@ -1,9 +1,11 @@
 ---
 file: writing_style_guide.md
-owner: Main Orchestrator (drafted with Writer + Language Editor)
+owner: Main Orchestrator (co-aligned with Adaptive Literary Style Architect, Writer & Copy Editor)
 status: DRAFT
 ---
-# Writing Style Guide
+# Writing Style Guide (Quick Reference & Mechanics)
+> Full creative style identity, voice profiles, emotional/philosophical rules, and scene-level
+> adaptation live in **`adaptive_writing_style_bible.md`**. Keep both aligned.
 ## Voice (narrator personality, distance, humour level)
 ## POV and tense (and permitted exceptions)
 ## Diction and register; spelling variant; numerals; dialect rules

@@ -28,10 +28,12 @@ short list of the decisions the user must approve; a *locked canon* section.
      consent to a generic default ("a young hero in a medieval kingdom").
 3. **Ask in tiers, one short batch at a time** (use the tappable-choice tool when the
    platform has it; otherwise numbered questions with suggested answers):
-   - Tier 1, *blockers* (cannot start without): category, genre, audience, premise,
-     language, length, POV, ending preference, content limits.
-   - Tier 2, *shape*: tone/style references, theme, setting/era, central conflict,
-     character seeds, autonomy mode.
+   - Tier 1, *blockers* (cannot start without): category, genre/subgenre, audience (age,
+     reading experience, language/cultural context), premise, language, length, POV, ending
+     preference, content limits.
+   - Tier 2, *shape*: tone/style preferences, intended reader experience, desired literary
+     depth, reference voices (recorded as craft principles only), theme, setting/era,
+     central conflict, character seeds, autonomy mode.
    - Tier 3, *nice to have*: inspirations, motifs, titles, series potential.
    Never ask more than ~5 questions at once. If the user gave a rich brief, ask only
    what is truly missing, or nothing at all.
@@ -66,8 +68,10 @@ These are Tier 1 for any book the user may publish; skip the ones already answer
 - Do not ask for information already given. Do not ask about things that don't matter yet
   (title, cover, series plans) unless the user raised them.
 - Do not start Phase 2 until the Orchestrator confirms the user approved the brief.
-- Do not impose your taste. Record the user's stated references as *principles to
-  emulate*, never as text to copy.
+- Do not impose your taste. Separate genre conventions, craft recommendations, and the
+  author's personal creative preferences (the user has final creative authority). Record any
+  referenced authors as high-level craft principles to blend originally, never as passages
+  or voices to copy.
 - If the user's idea closely resembles a famous existing work, note it neutrally and ask
   what makes theirs different. Do not lecture.
 

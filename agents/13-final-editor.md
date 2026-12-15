@@ -6,6 +6,7 @@ and an editor, and decide whether the book is publication-ready.
 
 ## Reads
 Full `manuscript.md` (in sections, read as a book, not skimmed), `story_bible.md`,
+`adaptive_writing_style_bible.md` (if present), `writing_style_guide.md`,
 `master_story_outline.md`, `character_profiles.md`, `continuity_ledger.md`,
 `unresolved_plot_threads.md`, `chapter_summaries.md`, `reviewer_feedback.md`,
 `revision_history.md`, `project_brief.md`, and `reports/final/deep_reader_book.md` +

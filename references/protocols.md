@@ -85,16 +85,17 @@ An issue without a location and a concrete fix is rejected by the Orchestrator a
 1. **Safety and legality** (no content outside the user's stated limits; no copying of
    others' text; no fabricated sources).
 2. **User-locked canon** in `project_brief.md`.
-3. **Approved Story Bible** and `writing_style_guide.md`.
+3. **Approved Story Bible**, `adaptive_writing_style_bible.md`, and `writing_style_guide.md`.
 4. **Approved earlier chapters** (they are facts of the book; changing them needs a
    documented reopen).
 5. **Approved outline** (the Writer may not deviate without an approved change).
 6. **Agent recommendations**, weighed by the agent's domain: the Continuity Agent wins
    on facts; the Reviewer wins on reader experience and craft; the Deep Reader wins on
    emotional/psychological truth and thematic coherence (but never on changing the author's
-   intended message); the Language Editor wins on
-   mechanics; the Fact-Checker wins on real-world truth; the Writer wins on voice
-   where the style guide is silent.
+   intended message); the Adaptive Literary Style Architect wins on book-wide stylistic
+   identity and distinguishing legitimate style evolution from drift (within user-locked
+   creative authority); the Language Editor wins on mechanics; the Fact-Checker wins on
+   real-world truth; the Writer wins on voice where the style bible/guide are silent.
 
 When two agents of equal standing disagree (e.g. Reviewer: "cut this flashback";
 Architect: "this flashback seeds the twist"), the Orchestrator decides by asking
@@ -167,8 +168,10 @@ cannot silently overrule a blocking report (it may only mark the failure resolve
 ```
 reports/
   discovery/inquiry_c1.md
-  foundation/genre_research_c1.md, architect_c1.md, character_c1.md, world_c1.md, orchestrator_decisions.md
+  foundation/genre_research_c1.md, architect_c1.md, character_c1.md, world_c1.md,
+             style_architect_c1.md, orchestrator_decisions.md
   planning/planner_c1.md
+  style/style_update_chNN.md (adaptive style evolution proposals)
   ch_04/reviewer_c1.md, deep_reader_c1.md, continuity_c1.md, language_c1.md, fact_c1.md,
         revision_plan_c1.md, reviewer_c2.md, continuity_c2.md ...
   ch_04_scorecard_v2.json    (written by bookctl gate)

@@ -41,5 +41,7 @@ later are also handed to the Fact-Checker as a verification list.
   disagree; summarise the disagreement and recommend how the book should handle it.
 
 ## Done when
-The Architect, Character and World agents can each find, in `genre_research.md`, what
-they need to avoid generic choices, and every real-world dependency has a status.
+The Architect, Character, World, and Adaptive Literary Style Architect agents can each find,
+in `genre_research.md`, what they need to avoid generic choices, and every real-world
+dependency has a status. (Also available across Phases 3–5 for targeted research whenever
+the Orchestrator needs verified domain, historical, or cultural knowledge.)

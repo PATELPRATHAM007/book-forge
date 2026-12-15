@@ -12,9 +12,9 @@ Created {{DATE}} | Category: {{CATEGORY}} | Genre: {{GENRE}}
 
 ## 1. Concept (logline / core promise)
 ## 2. Category, genre, subgenre, comparable titles
-## 3. Target audience (age, reading level, expectations)
-## 4. Language, spelling variant (e.g. UK/US), register
-## 5. Tone and writing style (with 1-2 reference voices, never to be copied)
+## 3. Target audience (age, reading level, reading experience, cultural context, expectations)
+## 4. Language, cultural context, spelling variant (e.g. UK/US), register
+## 5. Tone, intended reader experience, desired literary depth, and writing style (author preferences + 1-2 reference voices as principles, never to be copied)
 ## 6. Central theme / message / transformation promised to the reader
 ## 7. Setting and timeline (era, places)
 ## 8. Main characters (user-supplied canon is LOCKED, see rule below)

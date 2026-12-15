@@ -25,7 +25,8 @@ the files win; if two files disagree, see the precedence list in `protocols.md` 
   chapter_outline.md          7
   continuity_ledger.md        8  machine-linted fact lines
   unresolved_plot_threads.md  9  machine-linted thread lines
-  writing_style_guide.md      10
+  writing_style_guide.md      10  compact mechanics & watch-list
+  adaptive_writing_style_bible.md  20-section dynamic writing style bible (Agent 15)
   chapter_summaries.md        11
   reviewer_feedback.md        12 append-only
   revision_history.md         13 append-only (decisions, retcons, reopens)
@@ -50,7 +51,8 @@ Create with `python scripts/bookctl.py init <dir> --title ... --category fiction
 | master_story_outline | Architect | read |
 | chapter_outline | Planner (changes only via a logged DECISION) | read |
 | continuity_ledger, unresolved_plot_threads | Continuity (from Writer's proposals) | read |
-| writing_style_guide | Orchestrator (w/ Writer + Copy Editor) | read; propose patterns |
+| adaptive_writing_style_bible | Adaptive Literary Style Architect (Orchestrator approves major changes) | read; propose updates via report |
+| writing_style_guide | Orchestrator (w/ Style Architect, Writer + Copy Editor) | read; propose patterns |
 | chapter_summaries | Writer drafts; Continuity verifies | read |
 | reviewer_feedback | Reviewer, Orchestrator (decisions) | read |
 | revision_history | Orchestrator | read |
@@ -67,7 +69,7 @@ for long books. Load by tier:
 
 | Tier | Material | Who loads it | When |
 |---|---|---|---|
-| **0 Always** | `project_progress.md`, `story_bible.md`, `writing_style_guide.md` | Orchestrator, Writer | every session/chapter |
+| **0 Always** | `project_progress.md`, `story_bible.md`, `adaptive_writing_style_bible.md`, `writing_style_guide.md` | Orchestrator, Writer | every session/chapter |
 | **1 Per chapter** | this chapter's outline block + next 2–3 blocks; characters present; locations used; world Hard Rules; open threads; ledger lines for these characters/locations/objects | Writer, Continuity | each chapter |
 | **2 Adjacent text** | previous approved chapter in **full** (voice, ending state) | Writer, Continuity, Reviewer | each chapter |
 | **3 Compressed history** | `chapter_summaries.md` (all) | Writer, Continuity, Orchestrator | each chapter |
@@ -85,7 +87,8 @@ chains intact, and note the archive in project_progress.
 2. `continuity_ledger.md`: all new facts, knowledge changes, object moves, timeline.
 3. `unresolved_plot_threads.md`: statuses; new threads with due chapters.
 4. `reviewer_feedback.md`: summary of issues and how they were resolved; new recurring
-   tics → `writing_style_guide.md`.
+   tics → `writing_style_guide.md`; legitimate style evolution → `adaptive_writing_style_bible.md`
+   Adaptive Evolution Log (with Orchestrator `DECISION` if major).
 5. `revision_history.md`: decisions and waivers for this chapter.
 6. `project_progress.md`: last approved, next chapter, open decisions.
 7. `python scripts/bookctl.py lint <dir>` → must pass.

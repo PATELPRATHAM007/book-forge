@@ -1,6 +1,6 @@
 # Optional Specialist Modules
 
-The core team is 14 agents. The Orchestrator may activate the modules below **only when
+The core team is 15 agents. The Orchestrator may activate the modules below **only when
 the trigger fires**. Each has a distinct responsibility that the core agents do not cover
 well, and a measurable contribution. Anything that merely duplicates a core agent was
 rejected (see the end).
@@ -88,7 +88,7 @@ justified.
 |---|---|---|
 | Theme & Symbolism Specialist | **Promoted to core Agent 14** (Deep Reader) | `agents/14-deep-reader.md`: theme tracker, evidenced symbolism, whole-book thematic pass |
 | Emotional Intelligence & Character Psychology | **Promoted to core Agent 14** (Deep Reader) | emotional depth, psychological realism, reader-experience simulation; the Character Agent still owns the psychological *design*, the Deep Reader tests it on the page |
-| Literary Style Analyst | Folded | A one-time *voice calibration* task in Phase 2 (Orchestrator + Writer + Language Editor) that produces `writing_style_guide.md` and the approved sample paragraph |
+| Literary Style Analyst / Adaptive Style Architect | **Promoted to core Agent 15** (Adaptive Literary Style Architect) | `agents/15-adaptive-style-architect.md`: book-specific style intelligence, 20-section `adaptive_writing_style_bible.md`, character voice profiles, scene-level adaptation, and legitimate mid-book style evolution |
 
 **Rule for adding any new agent:** write down (1) the responsibility no current agent
 owns, (2) the trigger, (3) the output, and (4) how its contribution will be measured. If

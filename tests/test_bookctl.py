@@ -618,5 +618,50 @@ class TestResumeAndOutput(Base):
         self.assertIn(".docx", out)
 
 
+class TestAdaptiveStyleSystem(Base):
+    """Dynamic Writing Style Bible (20 sections) scaffolding, lint, and strict style-check."""
+
+    def test_init_creates_adaptive_style_bible_with_all_twenty_sections(self):
+        sb = self.dir / "adaptive_writing_style_bible.md"
+        self.assertTrue(sb.exists())
+        out = run("style-check", self.dir).stdout
+        self.assertIn("20/20 present, 0/20 populated", out)
+        strict = run("style-check", self.dir, "--strict", expect=2).stdout
+        self.assertIn("status is still DRAFT", strict)
+
+    def test_style_check_detects_missing_section_and_lint_flags_it(self):
+        sb = self.dir / "adaptive_writing_style_bible.md"
+        text = sb.read_text(encoding="utf-8").replace("## 14. Character-Specific Voice Profiles", "## 14. Voices")
+        sb.write_text(text, encoding="utf-8")
+        sc_out = run("style-check", self.dir, expect=2).stdout
+        self.assertIn("MISSING: ## 14. Character-Specific Voice Profiles", sc_out)
+        lint_out = run("lint", self.dir, expect=2).stdout
+        self.assertIn("missing required section: ## 14. Character-Specific Voice Profiles", lint_out)
+
+    def test_style_check_strict_passes_when_populated_and_approved(self):
+        sb = self.dir / "adaptive_writing_style_bible.md"
+        text = sb.read_text(encoding="utf-8").replace("status: DRAFT", "status: APPROVED", 1)
+        lines = []
+        for line in text.splitlines():
+            lines.append(line)
+            if line.startswith("## ") and line[3].isdigit():
+                lines.append("Specific book-tailored guidance and rationale for this dimension.")
+        sb.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        out = run("style-check", self.dir, "--strict").stdout
+        self.assertIn("20/20 present, 20/20 populated", out)
+
+    def test_resume_lists_adaptive_writing_style_bible(self):
+        out = run("resume", self.dir).stdout
+        self.assertIn("adaptive_writing_style_bible.md", out)
+
+    def test_legacy_project_without_style_bible_still_lints_cleanly(self):
+        (self.dir / "adaptive_writing_style_bible.md").unlink()
+        st_path = self.dir / "state.json"
+        st = json.loads(st_path.read_text(encoding="utf-8"))
+        st.pop("style_system_version", None)
+        st_path.write_text(json.dumps(st), encoding="utf-8")
+        self.assertIn("Lint OK.", run("lint", self.dir).stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

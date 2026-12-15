@@ -35,12 +35,22 @@ after the user said yes in the conversation**.
 1. Parallel-minded (sequential in practice): Genre Research → Story Architect →
    Character → World-Building, each reading the earlier outputs, with Architect,
    Character and World cross-checking each other (e.g. an arc needs a world rule).
-2. Optional: Deep Reader foundation review of the planned emotional arcs, theme and psychological plausibility of the cast; S5 Originality (premise/name screen); voice calibration for the style guide;
-   a sample paragraph for the user to approve.
-3. Orchestrator reads all four reports, lists conflicts, rules on each (`DECISION`), and
-   compiles `story_bible.md`. User-locked canon is preserved verbatim.
-4. **G2:** present the Story Bible as a one-page summary + "decisions I made for you".
-   User approves before any manuscript prose is written (sample paragraphs excepted).
+2. **Adaptive Style Architecture (only after Step 1 establishes what the book is):** Agent 15
+   (`agents/15-adaptive-style-architect.md`) analyzes the 16 book-identity factors and creates
+   the 20-section `adaptive_writing_style_bible.md` (with character voice profiles in §14
+   and scene adaptation rules in §17), aligning `writing_style_guide.md`. Optional: Deep Reader
+   foundation review of planned emotional arcs, theme, and psychological plausibility; S5
+   Originality screen; a sample paragraph for the user to approve.
+3. Orchestrator reads all foundation reports (including `style_architect_c1.md`), lists
+   conflicts, rules on each (`DECISION`), and compiles `story_bible.md`. User-locked canon
+   and creative preferences are preserved verbatim.
+4. **G2:** present the Story Bible and Dynamic Writing Style Bible summary + "decisions I
+   made for you". User approves before any manuscript prose is written (sample paragraphs
+   excepted).
+
+Continuous capability: across Phases 1–5, whenever any specialist lacks domain, historical,
+cultural, or technical knowledge, the Orchestrator triggers targeted research (Genre Research
+/ Fact-Checker), validates findings, and delivers practical instructions to the specialists.
 
 ## 4. Phase 3: Book Planning
 1. Planner (with Architect) writes `chapter_outline.md`; Continuity Agent seeds
@@ -59,10 +69,10 @@ chapter n-1 is approved).
 | # | Who | Action | Output / command |
 |---|---|---|---|
 | 1 | Orchestrator | Select chapter, write Chapter Brief with objectives, threads, canon touched, pitfalls | `reports/ch_NN/brief.md`, `bookctl begin n` |
-| 2 | Orchestrator → Writer | Hand over brief, story bible, previous chapter, ledger, relevant future plot | Pre-Write Checklist logged |
-| 3 | Writer | Write the chapter + Post-Write Package | `chapters/ch_NN_draft.md`, Writer's Note, proposed continuity updates |
-| 4 | Reviewer | Independent blind-first review | `reviewer_c1.md` |
-| 4b | Deep Reader | Independent cold read for emotional truth, psychology, theme, subtext; scores `depth_and_resonance` | `deep_reader_c1.md`, `theme_tracker.md` |
+| 2 | Orchestrator → Writer | Hand over brief, story bible, `adaptive_writing_style_bible.md`, previous chapter, ledger, relevant future plot | Pre-Write Checklist logged |
+| 3 | Writer | Plan scene-level adaptation (10 scene questions), write the chapter + Post-Write Package | `chapters/ch_NN_draft.md`, Writer's Note, proposed continuity updates |
+| 4 | Reviewer | Independent blind-first review (including style compliance: genre prose, voice, character dialogue, pacing, description, techniques, book unity) | `reviewer_c1.md` |
+| 4b | Deep Reader | Independent cold read for emotional truth, psychology, theme, subtext & style-experience fit (emotion expression, natural philosophy, voice evolution); scores `depth_and_resonance` | `deep_reader_c1.md`, `theme_tracker.md` |
 | 5 | Continuity | Check against ledger, threads, previous chapter, upcoming outline | `continuity_c1.md` |
 | 6 | Language Editor | Grammar, clarity, voice-preserving edits | `language_c1.md` |
 | 7 | Fact-Checker | Verify real-world claims (skip with a logged reason if none) | `fact_c1.md` |
@@ -72,7 +82,7 @@ chapter n-1 is approved).
 | 11 | Writer | Revise only what's listed; deliver change log | `bookctl submit n --file ...` (cycle++) |
 | 12 | Reviewer + Continuity (+ Deep Reader if the fix touched emotion, motive, theme or arcs) | Re-check the revised version (targeted if the fix was small, full if events/canon changed) | `reviewer_c2.md`, `continuity_c2.md`, `deep_reader_c2.md` |
 | 13 | Orchestrator | Build scorecard → `bookctl gate n scorecard.json`; read result; approve or loop | `bookctl approve n` or back to 9 |
-| 14 | Writer + Continuity | Save approved chapter's summary, ledger entries, thread updates; Orchestrator updates progress | `bookctl lint`, `bookctl verify` |
+| 14 | Writer + Continuity (+ Style Architect on shifts) | Save approved chapter's summary, ledger entries, thread updates; Orchestrator updates progress; if arcs/stakes/tone shifted, Agent 15 proposes adaptive style update (major identity shifts require Orchestrator approval) | `bookctl lint`, `bookctl verify` |
 
 Steps 4–7 (including 4b) are independent: on platforms with sub-agents run them in parallel with their
 declared inputs only. On a single model run them sequentially with the role-isolation
@@ -141,9 +151,9 @@ if needed; the chapter is still reviewed as one unit.
 ## 9. Resume after a break (Scenario G)
 1. Unzip the user's project; `bookctl resume <dir>`.
 2. Fix integrity/lint problems first.
-3. Read, in order: `project_progress.md`, `story_bible.md`, `writing_style_guide.md`,
-   `unresolved_plot_threads.md`, `continuity_ledger.md`, `chapter_summaries.md`, the last
-   approved chapter in full.
+3. Read, in order: `project_progress.md`, `story_bible.md`, `adaptive_writing_style_bible.md`
+   (if present), `writing_style_guide.md`, `unresolved_plot_threads.md`, `continuity_ledger.md`,
+   `chapter_summaries.md`, the last approved chapter in full.
 4. State the recovered position to the user in 3–5 lines (phase, last approved chapter,
    next action, pending decisions). Do not re-interview them.
 5. If a chapter was mid-review, resume at the step implied by `state.json` and the files

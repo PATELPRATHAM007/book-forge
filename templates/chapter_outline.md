@@ -13,6 +13,7 @@ status: DRAFT
 - Location / time:
 - Conflict:
 - Emotional tone (start -> end):
+- Scene-level adaptive notes (per scene: purpose, emotional intensity, target pacing, reveal vs withhold, suitable literary techniques):
 - Key dialogue beats:
 - New information revealed:
 - Connection to previous chapters:

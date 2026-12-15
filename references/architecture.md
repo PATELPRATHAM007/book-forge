@@ -24,13 +24,13 @@ as a separate function).
 | **Evaluator-optimizer** | Writer (generator) ↔ Reviewer/Deep Reader/Continuity/Language/Fact (evaluators) ↔ Orchestrator (judge) in bounded cycles (max 3) |
 | **Prompt chaining with gates** | Phases and chapters are chained; `bookctl` gates are programmatic checks that stop a chapter from advancing unless criteria are met |
 | **Separation of concerns** | Each agent has one expertise, explicit inputs/outputs and a *non-goal* list; reviewers can't write, writers can't approve |
-| **State outside the context window** | 15 source-of-truth files + `state.json`; hash-locked approved chapters; `resume` rebuilds the state; the context window is a cache, not the memory |
+| **State outside the context window** | 15 core source-of-truth files + working records + `state.json`; hash-locked approved chapters; `resume` rebuilds the state; the context window is a cache, not the memory |
 | **Structured outputs** | Report envelope, issue format, scorecard JSON, ledger and thread line formats, linted |
 | **Human-in-the-loop** | Three mandatory user gates, escalation rules, autonomy modes, an explicit change-control path |
 | **Context management** | Tiered loading policy (`memory-structure.md`): summaries and ledgers for the whole book, full text only for the previous chapter |
 | **Evaluation and testing** | Rubric + critical-failure rules; scenario tests A–G (`testing.md`); script unit tests |
 | **Error handling** | Rejection of vague reports, hash checks, cycle caps, escalation, recovery procedures |
-| **Simplicity** | Core team of 14; optional modules only on triggers; no agent exists without a measurable job |
+| **Simplicity** | Core team of 15; optional modules only on triggers; no agent exists without a measurable job |
 
 Known limits to be honest about: a model that both writes and reviews can share blind
 spots (mitigated by role isolation, evidence-based continuity checks, and the user's
@@ -51,12 +51,12 @@ session protocol). Human judgment on taste remains the user's.
  │ 2 Inquiry    │ 3 Genre Res. │ 8 Writer     │ 13 Final Ed.  │
  │              │ 4 Architect  │ 9 Reviewer   │ (+S4, S5)     │
  │              │ 5 Character  │ 10 Continuity│ 14 Deep Reader│
- │              │              │ 14 Deep Rdr. │  (book pass)  │
- │              │ 6 World      │ 11 Copy Ed.  │               │
- │              │ 7 Planner    │ 12 Fact-Chk  │               │
+ │              │ 6 World      │ 14 Deep Rdr. │ 15 Style Arch.│
+ │              │ 7 Planner    │ 11 Copy Ed.  │  (book pass)  │
+ │              │ 15 Style Arch│ 12 Fact-Chk  │               │
  │              │              │ (+S1,S2,S3)  │               │
  └──────────────┴──────────────┴──────────────┴───────────────┘
-        ▲ read / write ▼   persistent memory: 15 files + state.json + reports/ + chapters/
+        ▲ read / write ▼   persistent memory: 15 core files + adaptive style bible + state.json + reports/ + chapters/
 ```
 
 ## 3. Platform modes
@@ -80,27 +80,30 @@ Never assume parallelism exists. If unsure, use Mode A.
 R = responsible (does it) · A = accountable (decides) · C = consulted · I = informed ·
 V = verifies
 
-| Activity | Orch | Inq | Genre | Arch | Char | World | Plan | Writer | Rev | Cont | Copy | Fact | Final | Deep |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Understand user needs / brief | A | R | I | I | I | I | I | | | | | | |  |
-| Genre conventions & research | A | C | R | C | C | C | | | | | | V | |  |
-| Story architecture & structure | A | C | C | R | C | C | C | | | | | | | C |
-| Characters & arcs | A | C | C | C | R | C | C | | | V | | | | C |
-| World & setting rules | A | C | C | C | C | R | C | | | V | | V | |  |
-| Chapter-by-chapter plan | A | | | C | C | C | R | I | | C | | | |  |
-| Write chapter | A | | | | C | C | | R | | | | | |  |
-| Independent literary review | A | | | | | | | | R | | | | |  |
-| Emotional, psychological & thematic depth review | A | | | C | C | | | | C | | | | C | R |
-| Continuity & ledger | A | | | | | | | C | | R | | | V |  |
-| Grammar / copy edit | A | | | | | | | | | | R | | |  |
-| Fact verification | A | | | | | | | | | | | R | V |  |
-| Resolve conflicts, revision plan | R/A | | | | | | | I | C | C | C | C | | C |
-| Chapter approval | R/A | | | | | | | I | I | I | I | I | | I |
-| Final manuscript evaluation | A | | | | | | | | | C | | C | R | C |
-| Canon/ledger/thread upkeep | A | | | | | | | C | | R | | | V |  |
+| Activity | Orch | Inq | Genre | Arch | Char | World | Plan | Writer | Rev | Cont | Copy | Fact | Final | Deep | Style |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Understand user needs / brief | A | R | I | I | I | I | I | | | | | | | | I |
+| Genre conventions & research | A | C | R | C | C | C | | | | | | V | | | C |
+| Story architecture & structure | A | C | C | R | C | C | C | | | | | | | C | C |
+| Characters & arcs | A | C | C | C | R | C | C | | | V | | | | C | C |
+| Adaptive style architecture & evolution | A | C | C | C | C | C | I | C | V | | C | C | C | V | R |
+| World & setting rules | A | C | C | C | C | R | C | | | V | | V | | | C |
+| Chapter-by-chapter plan | A | | | C | C | C | R | I | | C | | | | | C |
+| Write chapter | A | | | | C | C | | R | | | | | | | C |
+| Independent literary review | A | | | | | | | | R | | | | | | C |
+| Emotional, psychological & thematic depth review | A | | | C | C | | | | C | | | | C | R | C |
+| Continuity & ledger | A | | | | | | | C | | R | | | V | | |
+| Grammar / copy edit | A | | | | | | | | | | R | | | | C |
+| Fact verification | A | | | | | | | | | | | R | V | | |
+| Resolve conflicts, revision plan | R/A | | | | | | | I | C | C | C | C | | C | C |
+| Chapter approval | R/A | | | | | | | I | I | I | I | I | | I | I |
+| Final manuscript evaluation | A | | | | | | | | | C | | C | R | C | C |
+| Canon/ledger/thread upkeep | A | | | | | | | C | | R | | | V | | |
 
-Unique ownership: the **Deep Reader** alone owns the emotional/psychological/thematic depth
-judgment and the theme tracker; only the **Orchestrator** approves; only the **Writer** changes
+Unique ownership: the **Adaptive Literary Style Architect (Agent 15)** owns
+`adaptive_writing_style_bible.md` (with Orchestrator approval for major overall identity
+shifts); the **Deep Reader** alone owns the emotional/psychological/thematic depth judgment
+and the theme tracker; only the **Orchestrator** approves; only the **Writer** changes
 manuscript text; only the **Continuity Agent** edits the ledger/threads (on the Writer's
 proposals); only the **user** approves gates G1–G3, G5 and canon changes.
 

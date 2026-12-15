@@ -29,7 +29,29 @@ REQUIRED_FILES = [
     "revision_history.md", "manuscript.md", "project_progress.md",
 ]
 
-EXTRA_FILES = ["provenance_log.md", "style_sheet.md"]   # created by init; part of the working record
+EXTRA_FILES = ["provenance_log.md", "style_sheet.md", "adaptive_writing_style_bible.md"]   # created by init; part of the working record
+STYLE_BIBLE_SECTIONS = [
+    "1. Book Identity",
+    "2. Genre and Subgenre",
+    "3. Target Audience",
+    "4. Narrative Perspective",
+    "5. Narrative Voice",
+    "6. Language Complexity",
+    "7. Sentence and Paragraph Characteristics",
+    "8. Emotional Expression Framework",
+    "9. Philosophical Depth",
+    "10. Dialogue Style",
+    "11. Description Style",
+    "12. Pacing Framework",
+    "13. Literary Techniques",
+    "14. Character-Specific Voice Profiles",
+    "15. Genre Conventions",
+    "16. Writing Restrictions",
+    "17. Scene-Level Adaptation Rules",
+    "18. Examples of Preferred Writing",
+    "19. Examples of Writing to Avoid",
+    "20. Consistency Rules",
+]
 PHASES = ["discovery", "foundation", "planning", "writing", "final_review", "complete"]
 USER_GATES = ["brief", "story_bible", "outline"]
 GATE_REQUIRES_PHASE = {"brief": "discovery", "story_bible": "foundation", "outline": "planning"}
@@ -155,6 +177,7 @@ def cmd_init(a):
     st = {
         "title": a.title, "category": a.category, "genre": a.genre or "", "created": now(),
         "phase": "discovery", "approvals": {}, "autonomy": "every_chapter", "rubric_version": 2,
+        "style_system_version": 1,
         "authorship_mode": a.authorship, "publication_intent": a.publication,
         "total_chapters": 0, "target_words": 0, "chapters": {}, "log": [],
     }
@@ -738,6 +761,75 @@ def cmd_scan(a):
     sys.exit(2 if errors else 0)
 
 
+def inspect_style_bible(proj: Path) -> dict:
+    """Inspect adaptive_writing_style_bible.md for required 20 sections and population."""
+    sb = proj / "adaptive_writing_style_bible.md"
+    if not sb.exists():
+        return {"exists": False, "status": "", "missing_sections": list(STYLE_BIBLE_SECTIONS),
+                "populated_sections": [], "empty_sections": list(STYLE_BIBLE_SECTIONS)}
+    raw = sb.read_text(encoding="utf-8")
+    head = raw.split("---")[1] if raw.count("---") >= 2 else raw[:800]
+    m_st = re.search(r"^status:\s*([A-Za-z_-]+)", head, re.M)
+    status = m_st.group(1).upper() if m_st else "UNKNOWN"
+    sections = {}
+    cur_num = None
+    buf = []
+    for line in raw.splitlines():
+        m = re.match(r"^##\s+(\d+)\.\s*(.+?)\s*$", line)
+        if m:
+            if cur_num is not None:
+                sections[cur_num] = (sections[cur_num][0], "\n".join(buf))
+            cur_num = int(m.group(1))
+            sections[cur_num] = (m.group(2).strip(), "")
+            buf = []
+        elif re.match(r"^##\s+", line):
+            if cur_num is not None:
+                sections[cur_num] = (sections[cur_num][0], "\n".join(buf))
+                cur_num = None
+            buf = []
+        elif cur_num is not None:
+            buf.append(line)
+    if cur_num is not None:
+        sections[cur_num] = (sections[cur_num][0], "\n".join(buf))
+    missing, populated, empty = [], [], []
+    for sec in STYLE_BIBLE_SECTIONS:
+        num, title = sec.split(".", 1)
+        idx = int(num)
+        found = sections.get(idx)
+        if not found or title.strip().lower() not in found[0].lower():
+            missing.append(sec)
+            continue
+        body = strip_comments(found[1]).strip()
+        if body:
+            populated.append(sec)
+        else:
+            empty.append(sec)
+    return {"exists": True, "status": status, "missing_sections": missing,
+            "populated_sections": populated, "empty_sections": empty}
+
+
+def cmd_style_check(a):
+    proj = Path(a.dir); st = load(proj)
+    res = inspect_style_bible(proj)
+    if not res["exists"]:
+        print("STYLE BIBLE MISSING: adaptive_writing_style_bible.md not found.")
+        sys.exit(2)
+    present = len(STYLE_BIBLE_SECTIONS) - len(res["missing_sections"])
+    print(f"STYLE BIBLE: {st['title']} | status: {res['status']} | "
+          f"sections: {present}/{len(STYLE_BIBLE_SECTIONS)} present, "
+          f"{len(res['populated_sections'])}/{len(STYLE_BIBLE_SECTIONS)} populated")
+    for sec in res["missing_sections"]:
+        print(f"  MISSING: ## {sec}")
+    for sec in res["empty_sections"]:
+        print(f"  EMPTY:   ## {sec}")
+    bad = bool(res["missing_sections"])
+    if a.strict and (res["status"] == "DRAFT" or res["empty_sections"]):
+        bad = True
+        if res["status"] == "DRAFT":
+            print("  STRICT: status is still DRAFT (approve after Phase 2 completion).")
+    sys.exit(2 if bad else 0)
+
+
 def cmd_lint(a):
     proj = Path(a.dir); st = load(proj)
     issues, notes = [], []
@@ -798,6 +890,17 @@ def cmd_lint(a):
         if not re.search(rf"^##\s+Chapter\s+0*{n}\b", summ, re.M):
             issues.append(f"Approved chapter {n} has no entry in chapter_summaries.md")
 
+    sb_path = proj / "adaptive_writing_style_bible.md"
+    if sb_path.exists() or st.get("style_system_version", 0) >= 1:
+        sb = inspect_style_bible(proj)
+        if not sb["exists"]:
+            issues.append("Missing required file: adaptive_writing_style_bible.md")
+        else:
+            for sec in sb["missing_sections"]:
+                issues.append(f"adaptive_writing_style_bible.md missing required section: ## {sec}")
+            if st["phase"] in ("planning", "writing", "final_review", "complete") and sb["empty_sections"]:
+                notes.append(f"adaptive_writing_style_bible.md has {len(sb['empty_sections'])} unpopulated section(s)")
+
     print(f"Approved chapters: {approved or 'none'} | open threads: {len(open_threads)}")
     for n in notes: print("note:", n)
     if issues:
@@ -846,6 +949,8 @@ def cmd_resume(a):
         print(f"\nEditorial stage in progress: {st['final_stage']} (developmental -> line -> copyedit -> proofread -> signoff)")
     print("\nOrchestrator: read in this order before acting:")
     print("  1. project_progress.md  2. story_bible.md  3. writing_style_guide.md")
+    if (proj / "adaptive_writing_style_bible.md").exists():
+        print("     + adaptive_writing_style_bible.md")
     print("  4. unresolved_plot_threads.md  5. continuity_ledger.md  6. chapter_summaries.md")
     if nxt:
         prev = f"chapters/ch_{pad(nxt-1)}_approved.md" if nxt > 1 else "(none: this is chapter 1)"
@@ -967,6 +1072,8 @@ def main():
         help="Mechanical proofreading + AI-tell/repetition census (manuscript by default; recorded)")
     add("verify", cmd_verify, help="Hash-check approved chapters and manuscript")
     add("lint", cmd_lint, help="Check required files, ledger, threads, summaries")
+    add("style-check", cmd_style_check, (["--strict"], dict(action="store_true")),
+        help="Verify adaptive_writing_style_bible.md has all 20 required sections (and is populated/approved with --strict)")
     add("wordcount", cmd_wordcount, help="Word counts per chapter")
     add("export", cmd_export, (["--format"], dict(choices=["md", "docx"], default="md")),
         help="Compile manuscript (md) or write a .docx")

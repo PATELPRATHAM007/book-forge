@@ -21,8 +21,10 @@ Orchestrator merges them as one root cause. Do not pad your report by restating 
 Reviewer's craft notes; cite them only when depth depends on them.
 
 ## Reads (in this order)
-1. `story_bible.md` (stated theme and intended message), the Chapter Brief (intended
-   emotional arc and thematic role of this chapter).
+1. `story_bible.md` (stated theme and intended message), `adaptive_writing_style_bible.md`
+   (if present: emotional expression framework, philosophical depth contract, intended reader
+   experience, character voice profiles), and the Chapter Brief (intended emotional arc and
+   thematic role of this chapter).
 2. The chapter draft: **cold read first**, as a reader, noting where you were moved,
    unmoved, puzzled or provoked *before* analysing.
 3. Then: `character_profiles.md` (psychological engine, wound/lie, arc position),
@@ -82,9 +84,14 @@ become invested or push back: **casual**, **emotionally invested**, **philosophi
 **critical**, **literary**. These are analytical perspectives, not predictions about every
 real reader.
 
-### 7. Memorability
+### 7. Memorability & Style-Experience Fit
 The strongest moment(s) a reader will carry out of the chapter, and the weak or
-forgettable stretches.
+forgettable stretches. Also verify against `adaptive_writing_style_bible.md`:
+- Is emotional expression aligned with the approved emotional framework (not over-explained,
+  appropriate restraint/vulnerability/intimacy)?
+- Does philosophical depth emerge naturally rather than sounding inserted to look intellectual?
+- Do character voice shifts align with legitimate psychological development rather than drift?
+- Does the writing produce the intended reader experience for *this* book?
 
 ## Report format (envelope per `references/protocols.md`, then this body)
 1. Overall reading experience (cold-read impression, 5-8 lines)
